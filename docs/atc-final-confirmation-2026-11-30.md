@@ -23,6 +23,41 @@ Selection was sealed at 10:54:11 UTC before final job 39277044 started at 10:54:
 
 Model SHA256: `3dbda8aae3a774de34e44214155d75d55fc60ac15e242f21b782c0628ce5065a`
 
+## Total synthetic data in the winning lineage
+
+Across the two targeted synthetic stages, **6,642 utterances were generated and 3,292 were admitted to the training pools**. The admitted total is **3,268 Magpie utterances and 24 Qwen utterances**.
+
+| Batch | Generated utterances | Admitted utterances | Clean/radio training samples | Unique audio hours |
+| --- | ---: | ---: | ---: | ---: |
+| Initial Magpie + Qwen pilot | 642 (600 Magpie + 42 Qwen) | 330 (306 Magpie + 24 Qwen) | 660 | 0.3970 |
+| Magpie expansion | 6,000 | 2,962 | 5,924 | 3.5404 |
+| **Total** | **6,642** | **3,292** | **6,584** | **3.9375** |
+
+Counting both clean and radio versions gives **7.8750 audio hours**; those versions are transformations of the same source utterances, not additional independent utterances. Counts refer to synthesized utterance IDs, not unique text strings: the Qwen pilot reused contexts across voices/conditions. These are admitted pool sizes, not a count of optimizer draws or a guarantee that every example was sampled before the selected checkpoint.
+
+The first 330 utterances entered the parent model's pilot stage. The final stage used the new 2,962-utterance pool, not a merged 3,292-utterance pool. Other historical generation experiments are outside this winning-lineage count.
+
+## Training datasets: RASR v1 versus our winning checkpoint
+
+The comparator here is the exact pinned **RASR Parakeet v1** model evaluated above, not RASR v2. Both start from pretrained Parakeet TDT 0.6B v3; the table describes subsequent adaptation data, not the base model's entire pretraining corpus. RASR entries are publisher-reported; ours come from frozen training contracts and verified admission manifests.
+
+| Dataset component | RASR Parakeet v1 | Our winning lineage |
+| --- | --- | --- |
+| Public ATC / simulator speech | `jlvdoorn/atco2-asr` train (~446 clips) and `jlvdoorn/atco2-asr-atcosim` train (~10k clips), both weighted 10×. | Filtered versions of the same two sources: **8,401 rows / 9.7583 h**, comprising 8,022 ATCO2+ATCOSIM rows and 379 ATCO2 rows. There are **8,022 distinct PCM identities**; 379 repeated rows are retained in the recipe. These pools include human simulator speech and must not all be described as operational radio recordings or human-accepted Gold. |
+| Additional human-accepted Gold | No separate project Gold pool reported. | **798 Gold TRAIN clips / 54.458 minutes**, used in recovery and both synthetic adaptation stages. This is separate from the 75-minute evaluation package. |
+| Synthetic ATC | A **200,000-row RadioTalk noisy subset**, with Tada TTS. Exact unique underlying utterance count and selected-subset hours are unverified. | **3,292 admitted synthesized utterances across two stages**, comprising 3,268 Magpie and 24 Qwen; **3.9375 unique hours / 6,584 clean-radio samples**. No RadioTalk data enters this winning lineage. |
+| General-English replay | No separate general-English replay corpus reported in the v1 adaptation recipe. | Audited **90,070-clip / 314.7212-hour English replay pool** available in the recovery and initial pilot stages. **No English replay in the final ATC-only stage.** Pool hours are not the amount actually consumed by the optimizer. |
+| Final mixing | RadioTalk weight 1; each public real-data source weight 10. | **63% real ATC / 27% Gold / 10% new synthetic**, by sampling probability. |
+| Additional real-data experiments | This comparison does not include v2's later US tower adaptation. | The separate extra-Jacktol experiment was not selected and is not an ancestor of the winning checkpoint. The older broad Silver/P4 training branch is also not in this lineage. |
+
+RASR source and recipe: [pinned model card](https://huggingface.co/twangodev/rasr-parakeet-v1/blob/1faf953af2f07946566ff426e4609d0325f61b33/README.md). The [RadioTalk noisy card](https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-noisy) defines rows as clean-turn/channel-variant pairs, so **200,000 noisy rows cannot be equated with 200,000 unique utterances**. Its channel simulation includes pink noise over a broader SNR range and additional radio effects; our new batch uses a simpler 300–3,400 Hz bandpass and Gaussian noise at 20/25/30 dB SNR. This is a recipe difference, not proof of which effects caused the WER difference.
+
+There is an unresolved generator-attribution discrepancy: the RASR model card names Llama 3.2 for text, while the [linked RadioTalk clean dataset metadata](https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-clean) identifies Qwen3-32B-NVFP4. Both identify Tada speech synthesis. We preserve that uncertainty rather than assigning a single verified text generator to RASR's exact selected subset.
+
+Our selected adaptation sequence was: **real-ATC step 45,000 → recovery step 1,250 (20% real / 30% Gold / 50% English) → pilot step 1,500 (40% real / 30% Gold / 20% English / 10% pilot synthetic) → final step 3,000 (63% real / 27% Gold / 10% new synthetic)**. The stages reuse pools and inherit earlier weights; their dataset sizes should not be added as independent hours.
+
+Known source overlap was filtered for our adaptation and removed from the common evaluation package. RASR's exact consumed-example manifest and full model/teacher ancestry remain unavailable. This comparison supports the measured result on the fixed package, not a claim that synthetic quantity alone explains the win or that either model's complete ancestry is certified independent.
+
 ## Evaluation package and evidence
 
 - 1,269 clips, 13,851 reference words, 768 source recordings.

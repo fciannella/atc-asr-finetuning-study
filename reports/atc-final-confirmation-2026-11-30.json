@@ -186,5 +186,123 @@
   },
   "source_report_sha256": "fd63d0c2e42210dc4f73af56e034f7d8ce4f5ded2dd0e202ec74578a8633d8f2",
   "scorer_sha256": "cc05898d6e8dc243d6a12995799b8bc042216e4e2bf0bccf42f2f1d67e146b96",
-  "runtime_sha256": "f2c725f1957303271bb1aeff252000b3969d31b2bf47d8bc999accc0ee1557c9"
+  "runtime_sha256": "f2c725f1957303271bb1aeff252000b3969d31b2bf47d8bc999accc0ee1557c9",
+  "synthetic_training_lineage": {
+    "scope": "Admitted source pools across the two targeted synthetic stages; not exact optimizer draw counts or all historical project generation",
+    "stages": [
+      {
+        "campaign": "atc-specialist-adaptation-2026-11-30-r1",
+        "generated_utterances": 642,
+        "admitted_utterances": 330,
+        "derived_samples": 660,
+        "unique_audio_hours": 0.39704289930555525,
+        "hours_including_variants": 0.7940857986111105,
+        "engine_counts": {
+          "magpie": 306,
+          "qwen": 24
+        },
+        "admission_sha256": "bf37e5c759ff28754ee314eedb1abad81b328622d57581a086f07d4cd2d4a7b2",
+        "manifest_sha256": {
+          "manifest_0.jsonl": "3511fba9871ad6a15b332aa59684d8f5ed96bf7aa671e065a549706f30bf90e9",
+          "manifest_1.jsonl": "ac3c09ee2218fb6a41f706abb4135d11521bd57ce5a37cbdfdaa2426a5282606",
+          "manifest_2.jsonl": "e5a6d6991e4fb59a68c4e24c420305e9f894f936266322c5159aa531f9684681",
+          "manifest_3.jsonl": "1348af2f141f1e67e17fd13f396fc7646ec54a25780e328d52be63819b7edef8"
+        }
+      },
+      {
+        "campaign": "atc-specialist-synthetic-scale-2026-11-30-r1",
+        "generated_utterances": 6000,
+        "admitted_utterances": 2962,
+        "derived_samples": 5924,
+        "unique_audio_hours": 3.5404376909722237,
+        "hours_including_variants": 7.080875381944447,
+        "engine_counts": {
+          "magpie": 2962
+        },
+        "admission_sha256": "8a3f0504022f4c5fbc60079ca883bfcff08f96511fa76911b374bfbc387f5e83",
+        "manifest_sha256": {
+          "manifest_0.jsonl": "efd1e5a7ba27ad54ab69e5760c31342dbe15198ec2f7b207e10c1037226bd78d",
+          "manifest_1.jsonl": "1699136df8b8b711d8e02fe3cfa3ce1e7a8dc1723fa068906c5edb4f8d274aa4",
+          "manifest_2.jsonl": "0d9432240d046b368d7bef9ea8c2d8ccb635dc462a1470eb8e2a2b1dec4c8f71",
+          "manifest_3.jsonl": "542938a0545bcd20a547ed03b2bf4d9381412ddcb277c2ce47b19f0945c8adbe"
+        }
+      }
+    ],
+    "totals": {
+      "generated_utterances": 6642,
+      "admitted_utterances": 3292,
+      "magpie_utterances": 3268,
+      "qwen_utterances": 24,
+      "derived_samples": 6584,
+      "unique_audio_hours": 3.937480590277779,
+      "hours_including_variants": 7.874961180555558
+    }
+  },
+  "training_dataset_comparison": {
+    "scope": "Adaptation after the common pretrained Parakeet TDT 0.6B v3 base",
+    "rasr_v1": {
+      "evidence_type": "publisher_reported_exact_consumption_unverified",
+      "model_card": "https://huggingface.co/twangodev/rasr-parakeet-v1/blob/1faf953af2f07946566ff426e4609d0325f61b33/README.md",
+      "synthetic_dataset": "twangodev/radiotalk-us-audio-tada-noisy",
+      "synthetic_subset_rows": 200000,
+      "unique_synthetic_utterances": null,
+      "synthetic_subset_hours": null,
+      "real_datasets": [
+        {
+          "dataset": "jlvdoorn/atco2-asr",
+          "split": "train",
+          "approx_rows": 446,
+          "weight": 10
+        },
+        {
+          "dataset": "jlvdoorn/atco2-asr-atcosim",
+          "split": "train",
+          "approx_rows": 10000,
+          "weight": 10
+        }
+      ],
+      "synthetic_weight": 1,
+      "separate_gold_pool": "not reported",
+      "separate_general_english_replay": "not reported",
+      "text_generator_provenance": "Model card says Llama 3.2; linked RadioTalk metadata identifies Qwen3-32B-NVFP4; exact selected subset unresolved",
+      "tts": "Tada",
+      "noisy_dataset_card": "https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-noisy",
+      "clean_dataset_card": "https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-clean"
+    },
+    "ours": {
+      "evidence_type": "frozen_training_contracts_and_hash_verified_manifests",
+      "real": {
+        "rows": 8401,
+        "unique_pcm": 8022,
+        "hours": 9.758280972222224,
+        "source_counts": {
+          "jlvdoorn/atco2-asr-atcosim": 8022,
+          "jlvdoorn/atco2-asr": 379
+        }
+      },
+      "gold": {
+        "clips": 798,
+        "minutes": 54.45796666666667,
+        "original_sha256": "98a1d2594730eecb1d475152d2af5e21bca5a08aa251235062b95c5a3338e66f"
+      },
+      "english_replay_pool": {
+        "clips": 90070,
+        "hours": 314.7212141319462
+      },
+      "final_sampling_probabilities": {
+        "real": 0.63,
+        "gold": 0.27,
+        "synthetic": 0.1,
+        "english": 0
+      },
+      "radiotalk_in_winning_lineage": false,
+      "extra_jacktol_branch_in_winning_lineage": false
+    },
+    "limitations": [
+      "Rows, source utterances, channel variants and optimizer draws are different counts.",
+      "Upstream unique hours and exact consumed-example manifest are unverified.",
+      "Repeated use across stages is not additional unique audio.",
+      "Full model/teacher ancestry remains unresolved."
+    ]
+  }
 }
