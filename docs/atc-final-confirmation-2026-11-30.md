@@ -74,7 +74,11 @@ The [aggregate evidence snapshot](../reports/atc-final-confirmation-2026-11-30.j
 
 This fulfills the numerical goal of going below RASR on this fixed evaluation package. It does not establish a 3–4-point gain, a universal ASR ranking, or performance on unseen operational traffic. The package was inspected in earlier work; known audited overlap was removed, but full model/teacher training ancestry remains unresolved. It must not be described as a new blind holdout. The confidence interval quantifies sampling variation and does not resolve those ancestry limitations.
 
-No deployment, dataset/model release or model promotion was performed. The scheduler was empty after the final job completed.
+No deployment, dataset/model release or model promotion was performed. The scheduler was empty immediately after that confirmation job; later follow-up experiments are documented separately.
+
+## Follow-up experiments and English diagnostic
+
+The [follow-up report](atc-synthetic-followups-2026-11-30.md) records the incumbent’s English check and subsequent voice/radio experiments, including negative results. Those completed follow-ups did not improve the incumbent or change the confirmed result above.
 
 ## Source attribution
 
