@@ -4,7 +4,7 @@
 
 ## Completed development comparisons
 
-These results use the separate fixed development set: 100 clips, 1,104 words and 75 source recordings. Lower is better. Each arm selected its lowest beam-4 error count, breaking ties by the earlier checkpoint. The first two studies evaluated steps 1,000/2,000/3,000/4,000; the gentler study evaluated 250/500/1,000/2,000. All arms started independently from the incumbent.
+These results use the separate fixed development set: 100 clips, 1,104 words and 75 source recordings. Lower is better. Each arm selected its lowest beam-4 error count, breaking ties by the earlier checkpoint. The first two studies evaluated steps 1,000/2,000/3,000/4,000; the gentler and full-pool Qwen studies evaluated 250/500/1,000/2,000. All arms started independently from the incumbent.
 
 | Experiment | Arm | Selected step | Errors / 1,104 | Development WER | English WER |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -16,6 +16,8 @@ These results use the separate fixed development set: 100 clips, 1,104 words and
 | Full 2,962-text pool | radio | 1,000 | 143 | 12.9529% | 4.9149% |
 | Gentler full-pool adaptation | control | 1,000 | 140 | 12.6812% | 4.6881% |
 | Gentler full-pool adaptation | radio | 1,000 | 144 | 13.0435% | 4.7259% |
+| Full-pool Qwen substitution | fresh control | 1,000 | 140 | 12.6812% | 4.7259% |
+| Full-pool Qwen substitution | voice | 1,000 | 144 | 13.0435% | 4.6881% |
 
 RASR remains better on this development set at 110/1,104 errors (9.9638%). That does not change the opposite ranking on the separate 75-minute benchmark. The two evaluation sets must not be conflated.
 
@@ -50,13 +52,17 @@ On the fixed 128-clip LibriSpeech test-clean subset (2,645 words, 16.1455 minute
 
 This is a small clean read-speech diagnostic, not a comprehensive English benchmark. English was informational and did not reselect the ATC winner. The final ATC stage had no English replay; earlier stages did.
 
-## Ongoing next test
+## Completed full-pool Qwen experiment
 
-A full-pool Qwen voice experiment preserves all 2,962 original training texts, 1,481 contrast pairs, six families and 5,924 clean/noisy rows per arm. It reuses 418 individually passing Qwen utterances and permits at most 2,544 new candidates. The earlier run's 418 individual passes became 326 admitted utterances because both members of each contrast pair had to pass. The new experiment retains original Magpie audio for both members wherever Qwen fails, preserving the full text pool rather than narrowing it.
+The full-pool experiment generated all 2,544 planned new Qwen candidates and reused 418 individually passing candidates. Unchanged audio-only dual-recognizer and complete-pair admission retained **1,802 Qwen utterances (901 pairs)**. The other 1,160 texts retain their original Magpie recordings. Both arms preserve all **2,962 texts / 1,481 pairs / six families / 5,924 clean-noisy rows**. All prespecified total, family and voice-profile coverage gates passed.
 
-CPU checks verified 836 reused clean/noisy waveforms, six fictional reference voices and 30 model assets. Both GPU preflight stages passed, and the synthesis/QC chain has been submitted. Training has not been submitted at this snapshot; there is no WER result for this experiment. It must pass unchanged audio-only dual-recognizer admission, an independent waveform audit, and prespecified coverage gates: at least 1,482 Qwen utterances, at least 25% of each family and at least 100 per voice profile. Profiles are accent-targeted; accent authenticity remains unverified.
+An independent audit checked **14,816 distinct waveforms**, followed by a post-completion metadata/provenance audit. The voice arm contains 3,604 Qwen rows and 2,320 original-audio fallback rows, totaling 7.108211 variant-inclusive hours; control contains the original 5,924 rows, totaling 7.080875 hours. The Qwen profiles are fictional and accent-targeted. Automated admission does not establish accent authenticity or human transcript acceptance.
 
-Fresh control and voice arms will use the matched gentler recipe above. Voice must strictly beat both the incumbent and the new control before seed-43 replication, with discovery-selected endpoints fixed in advance. Only a verified replicated candidate may proceed to a separately frozen comparison with the incumbent on the unchanged 75-minute benchmark. The additional approximately 25 minutes remains excluded.
+Fresh matched control and voice runs used the gentler recipe above. Actual saved training configurations matched except for the synthetic manifests, and all 16 fresh rank starts were verified. Both selected step 1,000. **Voice scored 144 development errors versus control 140 and incumbent 141**, so it failed the frozen replication rule. It improved one clip and worsened five relative to control. The descriptive recording-bootstrap interval for voice minus control is **0.0000 to +0.8272 percentage points**; versus incumbent it is **−0.4274 to +0.9813 points**. No Qwen improvement was established.
+
+English was informational: voice 124/2,645 errors (4.6881%) versus fresh control 125/2,645 (4.7259%). It did not affect selection. All training/evaluation jobs completed successfully, and independent checks verified all 16 development cells, both selected English diagnostics and actual model hashes. A missing preexisting error-summary helper was restored byte-identically to complete diagnosis; training, decoding and scoring were unchanged.
+
+No replication was launched, no model was promoted, and the 75-minute benchmark was not rerun. The approximately 25-minute extension remains excluded. Any further intervention requires a separately frozen experiment; this negative result does not justify relaxing admission or treating the generated data as a demonstrated gain.
 
 ## Evidence and limitations
 

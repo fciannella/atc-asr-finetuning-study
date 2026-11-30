@@ -1293,6 +1293,441 @@
       "minimum_lr": 2e-07,
       "warmup_steps": 40,
       "max_steps": 2000
+    },
+    {
+      "campaign": "atc-fullpool-voice-2026-11-30-r1",
+      "admitted_texts_per_arm": 2962,
+      "derived_rows_per_arm": 5924,
+      "family_counts": {
+        "operator_identity": 386,
+        "number_rendering": 558,
+        "phonetic_identifier": 592,
+        "approach_report": 404,
+        "short_clearance": 516,
+        "digit_sequence": 506
+      },
+      "qwen_utterances": 1802,
+      "original_audio_fallback_utterances": 1160,
+      "new_qwen_generated": 2544,
+      "reused_qwen_candidates": 418,
+      "distinct_waveforms_audited": 14816,
+      "family_qwen_counts": {
+        "number_rendering": 348,
+        "short_clearance": 304,
+        "operator_identity": 238,
+        "approach_report": 220,
+        "digit_sequence": 344,
+        "phonetic_identifier": 348
+      },
+      "profile_qwen_counts": {
+        "german_m": 248,
+        "neutral_m": 424,
+        "german_f": 302,
+        "neutral_f": 428,
+        "french_m": 208,
+        "french_f": 192
+      },
+      "source_hours_including_clean_noisy_variants": {
+        "control": 7.080875381944445,
+        "voice": 7.108211041666667
+      },
+      "arms": {
+        "control": {
+          "selected_step": 1000,
+          "development_errors": 140,
+          "development_words": 1104,
+          "development_wer": 0.12681159420289856,
+          "english_errors": 125,
+          "english_words": 2645,
+          "english_wer": 0.04725897920604915,
+          "model_sha256": "54f971b0e6e6f141b004166985d47ac37dd169a080290926961d2633870099d0",
+          "development_predictions_sha256": "17ffc8c7c9626f3524d29c83387ac5a9e4656bd2f13e0308fdf0913c40b10785",
+          "results_sha256": "b1443234f5bc7bbbd85494154ed3dda3df823a7a7f058f7e095e95bd2622c6c9",
+          "model_verification_receipt_sha256": "51f21495a05e3ec3137326b6503b21cf08713aa5e45404d1444fe1fc44c34923",
+          "actual_model_hashes_verified": true,
+          "development_checkpoint_errors": [
+            {
+              "step": 250,
+              "decoder": "greedy",
+              "word_errors": 152
+            },
+            {
+              "step": 250,
+              "decoder": "beam4",
+              "word_errors": 142
+            },
+            {
+              "step": 500,
+              "decoder": "greedy",
+              "word_errors": 149
+            },
+            {
+              "step": 500,
+              "decoder": "beam4",
+              "word_errors": 144
+            },
+            {
+              "step": 1000,
+              "decoder": "greedy",
+              "word_errors": 150
+            },
+            {
+              "step": 1000,
+              "decoder": "beam4",
+              "word_errors": 140
+            },
+            {
+              "step": 2000,
+              "decoder": "greedy",
+              "word_errors": 153
+            },
+            {
+              "step": 2000,
+              "decoder": "beam4",
+              "word_errors": 148
+            }
+          ]
+        },
+        "voice": {
+          "selected_step": 1000,
+          "development_errors": 144,
+          "development_words": 1104,
+          "development_wer": 0.13043478260869565,
+          "english_errors": 124,
+          "english_words": 2645,
+          "english_wer": 0.046880907372400756,
+          "model_sha256": "ce59bf587acd8b6435269fea8b42720e69bb7357d1946b0528696437efc9d192",
+          "development_predictions_sha256": "bf3aaeb034fd88109a4318fa65c08f81c36c9781f9d9ddb59c6b98ab153949d0",
+          "results_sha256": "1407dac69b0dad039ce116e5c7f2746aabfc2571782ca883345a867d0af5e3ab",
+          "model_verification_receipt_sha256": "93e564affb50afc5664d16c63453f73a886a4684c4ad282eb1d7249902742003",
+          "actual_model_hashes_verified": true,
+          "development_checkpoint_errors": [
+            {
+              "step": 250,
+              "decoder": "greedy",
+              "word_errors": 157
+            },
+            {
+              "step": 250,
+              "decoder": "beam4",
+              "word_errors": 147
+            },
+            {
+              "step": 500,
+              "decoder": "greedy",
+              "word_errors": 155
+            },
+            {
+              "step": 500,
+              "decoder": "beam4",
+              "word_errors": 146
+            },
+            {
+              "step": 1000,
+              "decoder": "greedy",
+              "word_errors": 152
+            },
+            {
+              "step": 1000,
+              "decoder": "beam4",
+              "word_errors": 144
+            },
+            {
+              "step": 2000,
+              "decoder": "greedy",
+              "word_errors": 155
+            },
+            {
+              "step": 2000,
+              "decoder": "beam4",
+              "word_errors": 146
+            }
+          ]
+        }
+      },
+      "replication_candidates": [],
+      "release_evaluation_performed": false,
+      "admission_sha256": "039b9cdcfc8aec5bd86282d2d02e493ce607a38c1770f29c5b784a548667f46a",
+      "comparison_sha256": "69265a9fcdaa01117214643ed02cbac08f75b4909252fafb52771790d3ee8f11",
+      "independent_analysis_sha256": "7207870e699bd6168a70a5c8d5c1534ec4c1d7043278b8557b74476c629ab5f9",
+      "comparisons": {
+        "voice_vs_control_step_250": {
+          "delta_errors": 5,
+          "delta_wer_pp": 0.4528985507246397,
+          "improved_clips": 1,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0,
+              0.010367577756833177
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10624969541910331,
+              0.16226415094339622
+            ],
+            "reference_wer_95pct_ci": [
+              0.10135731319554848,
+              0.15823970037453183
+            ]
+          }
+        },
+        "voice_vs_control_step_500": {
+          "delta_errors": 2,
+          "delta_wer_pp": 0.18115942028985588,
+          "improved_clips": 2,
+          "worsened_clips": 4,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.004448398576512456,
+              0.008100810081008101
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10500488664512893,
+              0.1617919559523338
+            ],
+            "reference_wer_95pct_ci": [
+              0.10286212624584717,
+              0.16062683643486778
+            ]
+          }
+        },
+        "voice_vs_control_step_1000": {
+          "delta_errors": 4,
+          "delta_wer_pp": 0.362318840579709,
+          "improved_clips": 1,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0,
+              0.008272058823529412
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1029958740598642,
+              0.1602115107773714
+            ],
+            "reference_wer_95pct_ci": [
+              0.1006061655840469,
+              0.15538706043180342
+            ]
+          }
+        },
+        "voice_vs_control_step_2000": {
+          "delta_errors": -2,
+          "delta_wer_pp": -0.18115942028985588,
+          "improved_clips": 4,
+          "worsened_clips": 2,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.008181818181818182,
+              0.0045045045045045045
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10344755687210606,
+              0.1640552995391705
+            ],
+            "reference_wer_95pct_ci": [
+              0.10574253370224762,
+              0.16520998023715414
+            ]
+          }
+        },
+        "best_voice_vs_best_control": {
+          "delta_errors": 4,
+          "delta_wer_pp": 0.362318840579709,
+          "improved_clips": 1,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0,
+              0.008272058823529412
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1029958740598642,
+              0.1602115107773714
+            ],
+            "reference_wer_95pct_ci": [
+              0.1006061655840469,
+              0.15538706043180342
+            ]
+          }
+        },
+        "best_control_vs_parent": {
+          "delta_errors": -1,
+          "delta_wer_pp": -0.09057971014492794,
+          "improved_clips": 5,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.007455731593662628,
+              0.005425077528577146
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1006061655840469,
+              0.15538706043180342
+            ],
+            "reference_wer_95pct_ci": [
+              0.10084033613445378,
+              0.15676821960901796
+            ]
+          }
+        },
+        "best_control_vs_rasr": {
+          "delta_errors": 30,
+          "delta_wer_pp": 2.717391304347827,
+          "improved_clips": 23,
+          "worsened_clips": 34,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0017761989342806395,
+              0.05660418447176382
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1006061655840469,
+              0.15538706043180342
+            ],
+            "reference_wer_95pct_ci": [
+              0.0728290072689822,
+              0.1292951456007981
+            ]
+          }
+        },
+        "best_voice_vs_parent": {
+          "delta_errors": 3,
+          "delta_wer_pp": 0.27173913043478104,
+          "improved_clips": 3,
+          "worsened_clips": 6,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.004273595665811235,
+              0.009812689147062195
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1029958740598642,
+              0.1602115107773714
+            ],
+            "reference_wer_95pct_ci": [
+              0.10084033613445378,
+              0.15676821960901796
+            ]
+          }
+        },
+        "best_voice_vs_rasr": {
+          "delta_errors": 34,
+          "delta_wer_pp": 3.079710144927536,
+          "improved_clips": 23,
+          "worsened_clips": 33,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0009486769279331954,
+              0.061010486177311724
+            ],
+            "candidate_wer_95pct_ci": [
+              0.1029958740598642,
+              0.1602115107773714
+            ],
+            "reference_wer_95pct_ci": [
+              0.0728290072689822,
+              0.1292951456007981
+            ]
+          }
+        }
+      },
+      "replication_selection_sha256": "cd3b65ef340586fec87e8dc1f8d524341e887b289c25ee71e6588e99bfff15f0",
+      "postrun_verification_sha256": "ee269276194df34df1a2066d7bb72b0c11fdfe4d6d3475049540affd1f2a3795",
+      "code_freeze_sha256": "3eaeefbbcf44cd8cf6c8de7d877448cbd7b18f05e03eacc5db9f8211032aa4d6",
+      "training_data_freeze_sha256": "456168dab8fbaf823fe6eaa5fe93307085e4012031c94fbde67c79646d43ce16",
+      "audio_audit_sha256": "888cb3dc07b797f27e7bdb3a9a2cd4f8bc4e6cae24be1cd6f052ef305c71629f",
+      "matched_execution_verification_sha256": "de5e58cb660aa0e45e79a407df54d698107b3e764788dd6e460511650a32247f",
+      "peak_lr": 2e-06,
+      "minimum_lr": 2e-07,
+      "warmup_steps": 40,
+      "max_steps": 2000,
+      "aggregate_error_categories": {
+        "parent": {
+          "other_words": 74,
+          "transcript_convention_candidates": 4,
+          "number_words": 27,
+          "phonetic_alphabet": 8,
+          "local_language_terms": 5,
+          "atc_command_terms": 5,
+          "callsign_or_place_terms": 18
+        },
+        "control": {
+          "other_words": 76,
+          "transcript_convention_candidates": 4,
+          "number_words": 27,
+          "phonetic_alphabet": 9,
+          "local_language_terms": 5,
+          "atc_command_terms": 3,
+          "callsign_or_place_terms": 16
+        },
+        "voice": {
+          "other_words": 79,
+          "transcript_convention_candidates": 4,
+          "number_words": 28,
+          "phonetic_alphabet": 9,
+          "local_language_terms": 4,
+          "atc_command_terms": 3,
+          "callsign_or_place_terms": 17
+        },
+        "rasr": {
+          "other_words": 73,
+          "callsign_or_place_terms": 7,
+          "atc_command_terms": 7,
+          "phonetic_alphabet": 4,
+          "local_language_terms": 5,
+          "number_words": 14
+        }
+      },
+      "category_limitations": [
+        "Heuristic alignment of a small, repeatedly used development set; most labels are unreviewed.",
+        "Error-category totals include insertions; reference-position transitions exclude them and are not a recoverable-WER budget.",
+        "Text categories do not establish accent/noise causes or label correctness.",
+        "Only aggregate categories may inform future generation. No references, hypotheses, names or digit sequences are exported.",
+        "No release-test predictions were read and the official scorer/selection was not changed."
+      ],
+      "analysis_dependency_recovery": {
+        "missing_preexisting_helper_restored_identically": true,
+        "helper_sha256": "6a9fd6fdd5d34c7d75eb35f021dedf5c5222dd7dcfa0c30de38477ebc38e2a62",
+        "recovery_receipt_sha256": "90710ad4dc5113475ba37c2c00bbe875aa9ca7b2ae44f97d9bc057edd66caa8f",
+        "training_and_scoring_unchanged": true
+      }
     }
   ],
   "incumbent_english_diagnostic": {
@@ -1360,33 +1795,7 @@
   "extra_25_minutes_included": false,
   "model_promotion_performed": false,
   "new_release_benchmark_inference_performed": false,
-  "active_followup": {
-    "campaign": "atc-fullpool-voice-2026-11-30-r1",
-    "status": "gpu_preflight_passed_data_chain_submitted_no_training_result",
-    "input_freeze_sha256": "e73a576f6c81180b5c1abb0fb5a9b7ae674d6b8c65e94c9c0cafe5b4289f8d33",
-    "data_code_freeze_sha256": "93bd4b59aea51ba05cb80ff66f23ef0cc6a78fc9ed536575dc87718425186e35",
-    "full_training_texts": 2962,
-    "contrast_pairs": 1481,
-    "rows_per_arm": 5924,
-    "reused_qwen_candidates": 418,
-    "maximum_new_qwen_candidates": 2544,
-    "new_tts": true,
-    "fallback": "Original Magpie audio for both pair members when either Qwen member fails unchanged admission",
-    "minimum_admitted_qwen_utterances": 1482,
-    "minimum_admitted_qwen_per_profile": 100,
-    "minimum_admitted_qwen_family_fraction": 0.25,
-    "peak_lr": 2e-06,
-    "min_lr": 2e-07,
-    "warmup_steps": 40,
-    "max_steps": 2000,
-    "evaluation_steps": [
-      250,
-      500,
-      1000,
-      2000
-    ],
-    "training_submitted": false,
-    "accent_authenticity_verified": false
-  },
-  "updated_at": "2026-11-30T21:46:41.600353+00:00"
+  "active_followup": null,
+  "updated_at": "2026-11-30T23:42:46.758790+00:00",
+  "next_experiment_status": "Not launched; any changed intervention requires a separately frozen design"
 }
