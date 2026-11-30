@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "metric_units": "WER values and bootstrap intervals are fractions; multiply by 100 for percentage points.",
+  "evaluation": {
+    "clips": 1269,
+    "words": 13851,
+    "frames": 72731000,
+    "seconds": 4545.6875,
+    "source_recordings": 768,
+    "manifest_sha256": "1c81a09221b9bf968d0978d70f8ddef8d4322767fada81852f668d60f6afef27",
+    "groups_sha256": "eb09f0773ba043d7a79df960e43b51307a758b3508f7a166cbc549b3f090fe33"
+  },
+  "extra_25_minutes_included": false,
+  "selected_checkpoint": {
+    "campaign": "atc-only-scale-adaptation-2026-11-30-r1",
+    "arm": "synthetic10",
+    "step": 3000,
+    "decoder": "beam4",
+    "model_sha256": "3dbda8aae3a774de34e44214155d75d55fc60ac15e242f21b782c0628ce5065a",
+    "development_errors": 141,
+    "development_words": 1104,
+    "development_predictions_sha256": "5914ca7e1f1e3fce145f24e3a99c00e30a874edcc005b434c8803af3ac7ccac6"
+  },
+  "rasr_model_sha256": "32171df9b141665764153d522b93a2a282aa6836ee80158fe77ff4b6f67f189d",
+  "decoding": {
+    "greedy": [
+      "batch_size=16",
+      "amp=false",
+      "compute_dtype=bfloat16",
+      "matmul_precision=high",
+      "use_cer=false",
+      "rnnt_decoding.model_type=tdt",
+      "rnnt_decoding.strategy=greedy_batch",
+      "rnnt_decoding.greedy.max_symbols_per_step=10",
+      "rnnt_decoding.greedy.use_cuda_graph_decoder=true"
+    ],
+    "beam4": [
+      "batch_size=16",
+      "amp=false",
+      "compute_dtype=bfloat16",
+      "matmul_precision=high",
+      "use_cer=false",
+      "rnnt_decoding.model_type=tdt",
+      "rnnt_decoding.strategy=beam",
+      "rnnt_decoding.beam.beam_size=4",
+      "rnnt_decoding.beam.search_type=default",
+      "rnnt_decoding.beam.score_norm=true",
+      "rnnt_decoding.beam.return_best_hypothesis=true",
+      "rnnt_decoding.beam.ngram_lm_model=null",
+      "rnnt_decoding.beam.ngram_lm_alpha=0.0"
+    ]
+  },
+  "comparison": {
+    "status": "complete",
+    "selection_sha256": "eb0aadd59415ba421af928d94373c74fe92c63cdee88874401fe3be8a46dc3c1",
+    "contract_sha256": "b2df3bde64d17198a678271a06abff0093542faddefd4a13fe178f8b8abd716f",
+    "scores": {
+      "candidate-greedy": {
+        "clips": 1269,
+        "reference_words": 13851,
+        "word_errors": 1947,
+        "wer": 0.14056746805284817,
+        "raw_wer_diagnostic": 0.14063966500613675
+      },
+      "candidate-beam4": {
+        "clips": 1269,
+        "reference_words": 13851,
+        "word_errors": 1921,
+        "wer": 0.1386903472673453,
+        "raw_wer_diagnostic": 0.1387625442206339
+      },
+      "rasr-greedy": {
+        "clips": 1269,
+        "reference_words": 13851,
+        "word_errors": 2175,
+        "wer": 0.15702837340264242,
+        "raw_wer_diagnostic": 0.4654537578514187
+      },
+      "rasr-beam4": {
+        "clips": 1269,
+        "reference_words": 13851,
+        "word_errors": 2101,
+        "wer": 0.15168579885928815,
+        "raw_wer_diagnostic": 0.4643708035520901
+      }
+    },
+    "primary_candidate_decoder": "beam4",
+    "best_prespecified_rasr_decoder": "beam4",
+    "candidate_minus_best_prespecified_rasr_errors": -180,
+    "delta_wer": -0.01299545159194282,
+    "numerically_below_best_prespecified_rasr": true,
+    "paired_recording_bootstrap": {
+      "source_recordings": 768,
+      "draws": 20000,
+      "seed": 20261129,
+      "delta_definition": "candidate WER minus fresh RASR WER; negative favors candidate",
+      "delta_wer_95pct_ci": [
+        -0.018494781838608684,
+        -0.00746651945077013
+      ],
+      "candidate_wer_95pct_ci": [
+        0.1294312951384346,
+        0.14802716076489508
+      ],
+      "reference_wer_95pct_ci": [
+        0.14236616166025678,
+        0.16111208734544635
+      ]
+    },
+    "matched_decoder_differences": {
+      "greedy": -228,
+      "beam4": -180
+    },
+    "candidate_selected_on_release_results": false,
+    "automatic_promotion": false,
+    "limitations": "Previously inspected benchmark, known audited overlap removed; full model/teacher ancestry unresolved"
+  },
+  "local_verification": {
+    "status": "passed",
+    "remote_models_and_1269_waveforms_rechecked": false,
+    "prediction_cells_verified": 4,
+    "clips_per_cell": 1269,
+    "reference_words": 13851,
+    "candidate_errors": 1921,
+    "best_tested_rasr_errors": 2101,
+    "delta_errors": -180,
+    "paired_recording_bootstrap": {
+      "source_recordings": 768,
+      "draws": 20000,
+      "seed": 20261129,
+      "delta_definition": "candidate WER minus fresh RASR WER; negative favors candidate",
+      "delta_wer_95pct_ci": [
+        -0.018494781838608684,
+        -0.00746651945077013
+      ],
+      "candidate_wer_95pct_ci": [
+        0.1294312951384346,
+        0.14802716076489508
+      ],
+      "reference_wer_95pct_ci": [
+        0.14236616166025678,
+        0.16111208734544635
+      ]
+    },
+    "comparison_sha256": "e3968572fe16452607baa57c75d4318a44ff7c45a0c9ff022836e0309f996964",
+    "verification_code_sha256": "9e4cba417514b49475f35ed37e36abce105e0faa30a402b26d3bd528c31b25b0",
+    "limitations": "Previously inspected benchmark, known audited overlap removed; full model/teacher ancestry unresolved"
+  },
+  "remote_assets_verification": {
+    "status": "passed",
+    "remote_models_and_1269_waveforms_rechecked": true,
+    "prediction_cells_verified": 4,
+    "clips_per_cell": 1269,
+    "reference_words": 13851,
+    "candidate_errors": 1921,
+    "best_tested_rasr_errors": 2101,
+    "delta_errors": -180,
+    "paired_recording_bootstrap": {
+      "source_recordings": 768,
+      "draws": 20000,
+      "seed": 20261129,
+      "delta_definition": "candidate WER minus fresh RASR WER; negative favors candidate",
+      "delta_wer_95pct_ci": [
+        -0.018494781838608684,
+        -0.00746651945077013
+      ],
+      "candidate_wer_95pct_ci": [
+        0.1294312951384346,
+        0.14802716076489508
+      ],
+      "reference_wer_95pct_ci": [
+        0.14236616166025678,
+        0.16111208734544635
+      ]
+    },
+    "comparison_sha256": "e3968572fe16452607baa57c75d4318a44ff7c45a0c9ff022836e0309f996964",
+    "verification_code_sha256": "9e4cba417514b49475f35ed37e36abce105e0faa30a402b26d3bd528c31b25b0",
+    "limitations": "Previously inspected benchmark, known audited overlap removed; full model/teacher ancestry unresolved"
+  },
+  "original_completion": {
+    "status": "complete",
+    "job": "39277044",
+    "comparison_sha256": "e3968572fe16452607baa57c75d4318a44ff7c45a0c9ff022836e0309f996964",
+    "report_sha256": "71fb72cc17af0472d7da19592c162dc8384d017e8bd89ab8a8e3890750d4f20c"
+  },
+  "source_report_sha256": "fd63d0c2e42210dc4f73af56e034f7d8ce4f5ded2dd0e202ec74578a8633d8f2",
+  "scorer_sha256": "cc05898d6e8dc243d6a12995799b8bc042216e4e2bf0bccf42f2f1d67e146b96",
+  "runtime_sha256": "f2c725f1957303271bb1aeff252000b3969d31b2bf47d8bc999accc0ee1557c9"
+}

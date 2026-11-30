@@ -4,6 +4,8 @@ Public documentation repository for the ATCO2 and Jacktol ASR adaptation study. 
 
 ## Start here
 
+- [Verified 75-minute ATC comparison — November 30, 2026](docs/atc-final-confirmation-2026-11-30.md): selected checkpoint 13.87% WER versus best tested RASR 15.17%; matched inference, synthetic ablations and benchmark limitations.
+
 - [Nemotron Transcribe P4-style curriculum](docs/nemotron-transcribe-p4-curriculum-2026-11-07.md): eight-GPU retry from verified Silver step 7,040; training launcher reached and successor queued.
 - [Nemotron Transcribe ATC pilot](docs/nemotron-transcribe-atc-pilot-2026-11-06.md): 500-update pilot completed; development regression and repetitive outputs motivated the two-stage curriculum.
 
