@@ -937,6 +937,362 @@
           }
         }
       }
+    },
+    {
+      "campaign": "atc-gentle-radio-2026-11-30-r1",
+      "admitted_texts_per_arm": 2962,
+      "derived_rows_per_arm": 5924,
+      "family_counts": {
+        "operator_identity": 386,
+        "number_rendering": 558,
+        "phonetic_identifier": 592,
+        "approach_report": 404,
+        "short_clearance": 516,
+        "digit_sequence": 506
+      },
+      "arms": {
+        "control": {
+          "selected_step": 1000,
+          "development_errors": 140,
+          "development_words": 1104,
+          "development_wer": 0.12681159420289856,
+          "english_errors": 124,
+          "english_words": 2645,
+          "english_wer": 0.046880907372400756,
+          "model_sha256": "aa622b20d0882214b868fe1c056a6934f9262a163829f4bdcd1a0b4c4be8e45e",
+          "development_predictions_sha256": "fc0e6e7345f0d5e5c7af052646fec6708235143597b5d14c18ebc5ac9461e221",
+          "results_sha256": "1f3d03eccdb921da01b138f1cf006e311083c42505debce066036ae612413da6",
+          "model_verification_receipt_sha256": "3a944a067eb77b472ad58e0fc9f81395f998339b9f1606987f789038c94b0c05",
+          "actual_model_hashes_verified": true,
+          "development_checkpoint_errors": [
+            {
+              "step": 250,
+              "decoder": "greedy",
+              "word_errors": 155
+            },
+            {
+              "step": 250,
+              "decoder": "beam4",
+              "word_errors": 144
+            },
+            {
+              "step": 500,
+              "decoder": "greedy",
+              "word_errors": 151
+            },
+            {
+              "step": 500,
+              "decoder": "beam4",
+              "word_errors": 143
+            },
+            {
+              "step": 1000,
+              "decoder": "greedy",
+              "word_errors": 145
+            },
+            {
+              "step": 1000,
+              "decoder": "beam4",
+              "word_errors": 140
+            },
+            {
+              "step": 2000,
+              "decoder": "greedy",
+              "word_errors": 150
+            },
+            {
+              "step": 2000,
+              "decoder": "beam4",
+              "word_errors": 144
+            }
+          ]
+        },
+        "radio": {
+          "selected_step": 1000,
+          "development_errors": 144,
+          "development_words": 1104,
+          "development_wer": 0.13043478260869565,
+          "english_errors": 125,
+          "english_words": 2645,
+          "english_wer": 0.04725897920604915,
+          "model_sha256": "a49c313df19a95309788b869c72aae7a43ad03b3a7d8f62a3df0fac0add9a868",
+          "development_predictions_sha256": "837aef3f7e15c22c917889aa4cfa772be50d23494ad9b8557b7ff04fe26f3aa9",
+          "results_sha256": "d156718154b5599bcc9c8866c91031bca214346f747f7399b54d13f5f2b90bc6",
+          "model_verification_receipt_sha256": "9aed9b01452244ad6854c796055aa6e96037de94e5bccd510e381a8f53f3b0a2",
+          "actual_model_hashes_verified": true,
+          "development_checkpoint_errors": [
+            {
+              "step": 250,
+              "decoder": "greedy",
+              "word_errors": 154
+            },
+            {
+              "step": 250,
+              "decoder": "beam4",
+              "word_errors": 148
+            },
+            {
+              "step": 500,
+              "decoder": "greedy",
+              "word_errors": 147
+            },
+            {
+              "step": 500,
+              "decoder": "beam4",
+              "word_errors": 145
+            },
+            {
+              "step": 1000,
+              "decoder": "greedy",
+              "word_errors": 144
+            },
+            {
+              "step": 1000,
+              "decoder": "beam4",
+              "word_errors": 144
+            },
+            {
+              "step": 2000,
+              "decoder": "greedy",
+              "word_errors": 154
+            },
+            {
+              "step": 2000,
+              "decoder": "beam4",
+              "word_errors": 145
+            }
+          ]
+        }
+      },
+      "replication_candidates": [],
+      "release_evaluation_performed": false,
+      "admission_sha256": "5fa9149f991c614ee67baebf277709eb8d30483b474f790f2d32de3ebd9329c3",
+      "comparison_sha256": "eded3835942882e6bb4ced4ef5b87d90c5409271478226da21ba1be5ae451eb3",
+      "independent_analysis_sha256": "169ea253a989fcfcde0b26ae37a50297ec82d654d79809280c3b2acc991b9b01",
+      "comparisons": {
+        "radio_vs_control_step_250": {
+          "delta_errors": 4,
+          "delta_wer_pp": 0.36231884057971175,
+          "improved_clips": 1,
+          "worsened_clips": 3,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0009442870632672333,
+              0.01
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10627592261124348,
+              0.1640112464854733
+            ],
+            "reference_wer_95pct_ci": [
+              0.10295517408829487,
+              0.16034163776745403
+            ]
+          }
+        },
+        "radio_vs_control_step_500": {
+          "delta_errors": 2,
+          "delta_wer_pp": 0.18115942028985588,
+          "improved_clips": 0,
+          "worsened_clips": 1,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0,
+              0.0056657223796034
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10370353671976755,
+              0.1615156798207917
+            ],
+            "reference_wer_95pct_ci": [
+              0.10283012804966775,
+              0.15850150507722985
+            ]
+          }
+        },
+        "radio_vs_control_step_1000": {
+          "delta_errors": 4,
+          "delta_wer_pp": 0.362318840579709,
+          "improved_clips": 1,
+          "worsened_clips": 2,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0018281535648994515,
+              0.011063829787234043
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10254158892490042,
+              0.16076592821187807
+            ],
+            "reference_wer_95pct_ci": [
+              0.10099188458070334,
+              0.15498154981549817
+            ]
+          }
+        },
+        "radio_vs_control_step_2000": {
+          "delta_errors": 1,
+          "delta_wer_pp": 0.09057971014492794,
+          "improved_clips": 1,
+          "worsened_clips": 1,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.002654867256637168,
+              0.00546448087431694
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10428903765803285,
+              0.1606840916424653
+            ],
+            "reference_wer_95pct_ci": [
+              0.1040711127108186,
+              0.15917274607280468
+            ]
+          }
+        },
+        "best_radio_vs_best_control": {
+          "delta_errors": 4,
+          "delta_wer_pp": 0.362318840579709,
+          "improved_clips": 1,
+          "worsened_clips": 2,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0018281535648994515,
+              0.011063829787234043
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10254158892490042,
+              0.16076592821187807
+            ],
+            "reference_wer_95pct_ci": [
+              0.10099188458070334,
+              0.15498154981549817
+            ]
+          }
+        },
+        "best_control_vs_parent": {
+          "delta_errors": -1,
+          "delta_wer_pp": -0.09057971014492794,
+          "improved_clips": 5,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.007504729551048638,
+              0.00546448087431694
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10099188458070334,
+              0.15498154981549817
+            ],
+            "reference_wer_95pct_ci": [
+              0.10084033613445378,
+              0.15676821960901796
+            ]
+          }
+        },
+        "best_control_vs_rasr": {
+          "delta_errors": 30,
+          "delta_wer_pp": 2.717391304347827,
+          "improved_clips": 23,
+          "worsened_clips": 34,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0025818111871628263,
+              0.05687317917347953
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10099188458070334,
+              0.15498154981549817
+            ],
+            "reference_wer_95pct_ci": [
+              0.0728290072689822,
+              0.1292951456007981
+            ]
+          }
+        },
+        "best_radio_vs_parent": {
+          "delta_errors": 3,
+          "delta_wer_pp": 0.27173913043478104,
+          "improved_clips": 4,
+          "worsened_clips": 5,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              -0.0038022813688212928,
+              0.01083743842364532
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10254158892490042,
+              0.16076592821187807
+            ],
+            "reference_wer_95pct_ci": [
+              0.10084033613445378,
+              0.15676821960901796
+            ]
+          }
+        },
+        "best_radio_vs_rasr": {
+          "delta_errors": 34,
+          "delta_wer_pp": 3.079710144927536,
+          "improved_clips": 23,
+          "worsened_clips": 34,
+          "paired_recording_bootstrap": {
+            "source_recordings": 75,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "First model WER minus second; negative favors first",
+            "delta_wer_95pct_ci": [
+              0.0026593395233441095,
+              0.060320667784350225
+            ],
+            "candidate_wer_95pct_ci": [
+              0.10254158892490042,
+              0.16076592821187807
+            ],
+            "reference_wer_95pct_ci": [
+              0.0728290072689822,
+              0.1292951456007981
+            ]
+          }
+        }
+      },
+      "replication_selection_sha256": "cc5b52b6e013b7237bea33891cec654e61b10c98f33d05b6051804b8a8d00f9d",
+      "code_freeze_sha256": "b8512899cbf7fd356ada31bcfd7caea9927e423eaeaf0dd6f7c95c8673a57cef",
+      "peak_lr": 2e-06,
+      "minimum_lr": 2e-07,
+      "warmup_steps": 40,
+      "max_steps": 2000
     }
   ],
   "incumbent_english_diagnostic": {
@@ -1005,9 +1361,20 @@
   "model_promotion_performed": false,
   "new_release_benchmark_inference_performed": false,
   "active_followup": {
-    "campaign": "atc-gentle-radio-2026-11-30-r1",
-    "status": "in_progress_no_wer_result_at_publication",
-    "code_freeze_sha256": "b8512899cbf7fd356ada31bcfd7caea9927e423eaeaf0dd6f7c95c8673a57cef",
+    "campaign": "atc-fullpool-voice-2026-11-30-r1",
+    "status": "gpu_preflight_passed_data_chain_submitted_no_training_result",
+    "input_freeze_sha256": "e73a576f6c81180b5c1abb0fb5a9b7ae674d6b8c65e94c9c0cafe5b4289f8d33",
+    "data_code_freeze_sha256": "93bd4b59aea51ba05cb80ff66f23ef0cc6a78fc9ed536575dc87718425186e35",
+    "full_training_texts": 2962,
+    "contrast_pairs": 1481,
+    "rows_per_arm": 5924,
+    "reused_qwen_candidates": 418,
+    "maximum_new_qwen_candidates": 2544,
+    "new_tts": true,
+    "fallback": "Original Magpie audio for both pair members when either Qwen member fails unchanged admission",
+    "minimum_admitted_qwen_utterances": 1482,
+    "minimum_admitted_qwen_per_profile": 100,
+    "minimum_admitted_qwen_family_fraction": 0.25,
     "peak_lr": 2e-06,
     "min_lr": 2e-07,
     "warmup_steps": 40,
@@ -1018,6 +1385,8 @@
       1000,
       2000
     ],
-    "new_tts": false
-  }
+    "training_submitted": false,
+    "accent_authenticity_verified": false
+  },
+  "updated_at": "2026-11-30T21:46:41.600353+00:00"
 }

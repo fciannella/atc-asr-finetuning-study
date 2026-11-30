@@ -1,10 +1,10 @@
 # Synthetic follow-ups and English diagnostic — 2026-11-30
 
-**The completed follow-ups did not improve the incumbent.** Stronger radio effects and new Qwen voices were tested; none met the predefined replication rule. The [confirmed 75-minute result](atc-final-confirmation-2026-11-30.md) remains unchanged: our incumbent scored 13.8690% WER versus RASR’s 15.1686%.
+**The completed follow-ups have not established an additional gain over the incumbent.** Stronger radio effects and new Qwen voices were tested; none met the predefined replication rule. The [confirmed 75-minute result](atc-final-confirmation-2026-11-30.md) remains unchanged: our incumbent scored 13.8690% WER versus RASR’s 15.1686%.
 
 ## Completed development comparisons
 
-These results use the separate fixed development set: 100 clips, 1,104 words and 75 source recordings. Lower is better. Each arm selected its lowest beam-4 error count from steps 1,000/2,000/3,000/4,000, breaking ties by the earlier checkpoint. All arms started independently from the incumbent.
+These results use the separate fixed development set: 100 clips, 1,104 words and 75 source recordings. Lower is better. Each arm selected its lowest beam-4 error count, breaking ties by the earlier checkpoint. The first two studies evaluated steps 1,000/2,000/3,000/4,000; the gentler study evaluated 250/500/1,000/2,000. All arms started independently from the incumbent.
 
 | Experiment | Arm | Selected step | Errors / 1,104 | Development WER | English WER |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -14,6 +14,8 @@ These results use the separate fixed development set: 100 clips, 1,104 words and
 | Matched 326-text subset | radio | 1,000 | 144 | 13.0435% | 4.8015% |
 | Full 2,962-text pool | control | 1,000 | 145 | 13.1341% | 4.9905% |
 | Full 2,962-text pool | radio | 1,000 | 143 | 12.9529% | 4.9149% |
+| Gentler full-pool adaptation | control | 1,000 | 140 | 12.6812% | 4.6881% |
+| Gentler full-pool adaptation | radio | 1,000 | 144 | 13.0435% | 4.7259% |
 
 RASR remains better on this development set at 110/1,104 errors (9.9638%). That does not change the opposite ranking on the separate 75-minute benchmark. The two evaluation sets must not be conflated.
 
@@ -27,9 +29,15 @@ This experiment retained only 11.01% of the incumbent’s 2,962 synthetic texts 
 
 The follow-up retained all 2,962 admitted texts, all six families and 5,924 clean/noisy rows per arm. It reused original labels and clean audio; only the noisy variant differed between control and radio. No new TTS was generated. All 326 earlier radio waveforms were reproduced exactly. An independent audit checked 8,886 distinct source/transformed waveforms, and preparation rechecked configured source hashes.
 
-Both completed studies used 63% filtered real / 27% Gold TRAIN / 10% synthetic, no English replay, seed 42, fresh AdamW, peak LR 1e-5 and 4,000 updates on eight A100 GPUs in FP32 with global batch 16. Decoder, normalization and runtime were unchanged. Smoke/resume weights were discarded.
+The first two completed studies used 63% filtered real / 27% Gold TRAIN / 10% synthetic, no English replay, seed 42, fresh AdamW, peak LR 1e-5 and 4,000 updates on eight A100 GPUs in FP32 with global batch 16. Decoder, normalization and runtime were unchanged. Smoke/resume weights were discarded.
 
 Full-pool radio produced two fewer development errors than control, but two more than the incumbent. The descriptive recording-bootstrap 95% interval for radio minus incumbent is **−0.5758 to +1.0135 percentage points**; versus control it is **−0.9251 to +0.3802 points**. Neither comparison establishes a gain. Both full-pool arms selected step 1,000, their earliest evaluated checkpoint.
+
+### Gentler full-pool adaptation
+
+The gentler study reused the same audited full-pool audio, with peak LR 2e-6, minimum LR 2e-7, warmup 40 and 2,000 updates. All eight jobs completed successfully; independent verification covered both arms, all 16 development decoding cells, the selected English diagnostics and actual exported model hashes.
+
+Control produced 140 errors and radio 144, versus incumbent 141. The control difference is only one error (0.0906 percentage points); its descriptive recording-bootstrap interval versus incumbent is **−0.7505 to +0.5464 points**. Radio was worse than both control and incumbent. No treatment qualified for second-seed replication. The control-only difference is exploratory, not an established synthetic-data gain, and no model was promoted.
 
 ## English check of the incumbent
 
@@ -44,15 +52,17 @@ This is a small clean read-speech diagnostic, not a comprehensive English benchm
 
 ## Ongoing next test
 
-A separate gentler-adaptation experiment has been submitted using the exact audited full-pool audio: peak LR 2e-6, minimum LR 2e-7, warmup 40, 2,000 updates, and evaluations at 250/500/1,000/2,000 steps. This tests a combined learning-rate/budget/checkpoint change, not an isolated causal effect. There was no WER result for this experiment at publication.
+A full-pool Qwen voice experiment preserves all 2,962 original training texts, 1,481 contrast pairs, six families and 5,924 clean/noisy rows per arm. It reuses 418 individually passing Qwen utterances and permits at most 2,544 new candidates. The earlier run's 418 individual passes became 326 admitted utterances because both members of each contrast pair had to pass. The new experiment retains original Magpie audio for both members wherever Qwen fails, preserving the full text pool rather than narrowing it.
 
-Radio must strictly beat both the incumbent and the matched control before seed-43 replication. Replication fixes the discovery-selected endpoints in advance. Only a verified replicated candidate may proceed to a separately frozen comparison with the incumbent on the unchanged 75-minute benchmark. The additional approximately 25 minutes remains excluded.
+CPU checks verified 836 reused clean/noisy waveforms, six fictional reference voices and 30 model assets. Both GPU preflight stages passed, and the synthesis/QC chain has been submitted. Training has not been submitted at this snapshot; there is no WER result for this experiment. It must pass unchanged audio-only dual-recognizer admission, an independent waveform audit, and prespecified coverage gates: at least 1,482 Qwen utterances, at least 25% of each family and at least 100 per voice profile. Profiles are accent-targeted; accent authenticity remains unverified.
+
+Fresh control and voice arms will use the matched gentler recipe above. Voice must strictly beat both the incumbent and the new control before seed-43 replication, with discovery-selected endpoints fixed in advance. Only a verified replicated candidate may proceed to a separately frozen comparison with the incumbent on the unchanged 75-minute benchmark. The additional approximately 25 minutes remains excluded.
 
 ## Evidence and limitations
 
 The [aggregate evidence snapshot](../reports/atc-synthetic-followups-2026-11-30.json) records every development checkpoint score, model and prediction hashes, verification-receipt hashes, bootstrap comparisons and English scores. Completed study artifacts were independently aligned and rescored, and actual exported model hashes were verified.
 
-These are repeated exploratory comparisons on previously inspected development data. Selecting the best checkpoint and inspecting multiple experiments limits interpretation of small differences and their intervals. No follow-up model was promoted, and neither completed study reran the 75-minute benchmark. The existing benchmark result also retains its documented overlap/ancestry limitations.
+These are repeated exploratory comparisons on previously inspected development data. Selecting the best checkpoint and inspecting multiple experiments limits interpretation of small differences and their intervals. No follow-up model was promoted, and none of the completed studies reran the 75-minute benchmark. The existing benchmark result also retains its documented overlap/ancestry limitations.
 
 ATCO2 Project Data, ELRA catalogue (http://catalog.elra.info), ISLRN: 589-403-577-685-7, ELRA ID: ELRA-S0484.
 
