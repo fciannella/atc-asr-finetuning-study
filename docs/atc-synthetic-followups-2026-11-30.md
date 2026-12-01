@@ -74,6 +74,23 @@ The planned treatment retains all 2,962 original admitted texts and adds new adm
 
 No extra WER gain is claimed. Any qualifying treatment still needs fixed-endpoint second-seed replication before a frozen 75-minute confirmation. The incumbent and extra-25-minute exclusion remain unchanged.
 
+## Synthetic text for decoding
+
+This separate comparison held the incumbent acoustic weights fixed. The 4-gram control used 7,189 distinct real and Gold TRAIN sentences. The treatment added 12,000 audited synthetic sentences, contributing 177,138 of 264,064 words. The two corpora used the same tokenizer and normalization. All LM artifacts and decoding commands were verified.
+
+On development, the synthetic LM at alpha 0.20 scored 139/1,104 errors. Beam 4 scored 141, no-LM MALSD 143, and the best real-and-Gold LM 142. The alpha-zero synthetic run exactly reproduced the no-LM MALSD transcripts. The two-error development difference versus beam 4 had a descriptive paired 95% interval of −1.00 to +0.56 percentage points. The small English diagnostic worsened from 125 to 173 errors on 2,645 words, or 4.73% to 6.54% WER.
+
+The selected alpha and LM were frozen before the 75-minute comparison. The four cells use the same incumbent weights and fixed ATCO2 core, with the extra approximately 25 minutes excluded.
+
+| Condition | Word errors / 13,851 | WER |
+| --- | ---: | ---: |
+| Incumbent beam 4 | 1,921 | 13.87% |
+| MALSD without an LM | 1,920 | 13.86% |
+| Real + Gold LM, alpha 0.20 | 2,018 | 14.57% |
+| Real + Gold + synthetic LM, alpha 0.20 | 2,009 | 14.50% |
+
+The synthetic LM made 88 more errors than beam 4, a regression of **0.64 percentage points** with a paired 95% recording-bootstrap interval of **+0.31 to +0.96 points**. It made nine fewer errors than the real-and-Gold LM at matched alpha, with an interval of **−0.23 to +0.10 points**. The selected synthetic LM did not provide an additional WER gain on the core. All four scores, prediction alignment and model identities were independently verified. The separate acoustic training campaign is still generating audio.
+
 ## Evidence and limitations
 
 The [aggregate evidence snapshot](../reports/atc-synthetic-followups-2026-11-30.json) records every development checkpoint score, model and prediction hashes, verification-receipt hashes, bootstrap comparisons and English scores. Completed study artifacts were independently aligned and rescored, and actual exported model hashes were verified.

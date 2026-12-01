@@ -1876,6 +1876,242 @@
     "extra_25_minutes_included": false,
     "model_promoted": false
   },
-  "updated_at": "2026-12-01T00:04:22.485217+00:00",
-  "next_experiment_status": "Broader ATC text-coverage campaign launched; audio smoke passed; full generation and dual-recognizer admission pending before matched training."
+  "updated_at": "2026-12-01T01:00:24.836704+00:00",
+  "next_experiment_status": "Broader ATC text-coverage campaign launched; audio smoke passed; full generation and dual-recognizer admission pending before matched training.",
+  "completed_text_decoding_pilot": {
+    "status": "verified_no_benchmark_gain",
+    "candidate_corpus_words": 264064,
+    "synthetic_words": 177138,
+    "original_corpus_sentences": 7189,
+    "added_synthetic_sentences": 12000,
+    "ngram_order": 4,
+    "acoustic_weights_updated": false,
+    "alpha_zero_exact": true,
+    "development_errors": {
+      "beam4": 141,
+      "malsd": 143,
+      "synthetic-zero": 143,
+      "control-005": 144,
+      "control-010": 149,
+      "control-020": 142,
+      "synthetic-005": 144,
+      "synthetic-010": 147,
+      "synthetic-020": 139
+    },
+    "development_words": 1104,
+    "english": {
+      "beam4": {
+        "clips": 128,
+        "reference_words": 2645,
+        "word_errors": 125,
+        "wer": 0.04725897920604915,
+        "raw_wer_diagnostic": 0.04839319470699433
+      },
+      "synthetic-020": {
+        "clips": 128,
+        "reference_words": 2645,
+        "word_errors": 173,
+        "wer": 0.06540642722117203,
+        "raw_wer_diagnostic": 0.0661625708884688
+      }
+    },
+    "selected_alpha": 0.2,
+    "development_paired_intervals": {
+      "beam4": {
+        "source_recordings": 75,
+        "draws": 20000,
+        "seed": 20261129,
+        "delta_definition": "Synthetic LM WER minus reference WER",
+        "delta_wer_95pct_ci": [
+          -0.009981888926803784,
+          0.005612853554198494
+        ],
+        "candidate_wer_95pct_ci": [
+          0.09895833333333333,
+          0.15499555889672076
+        ],
+        "reference_wer_95pct_ci": [
+          0.10084033613445378,
+          0.15676821960901796
+        ]
+      },
+      "malsd": {
+        "source_recordings": 75,
+        "draws": 20000,
+        "seed": 20261129,
+        "delta_definition": "Synthetic LM WER minus reference WER",
+        "delta_wer_95pct_ci": [
+          -0.012069285988975772,
+          0.004557885141294439
+        ],
+        "candidate_wer_95pct_ci": [
+          0.09895833333333333,
+          0.15499555889672076
+        ],
+        "reference_wer_95pct_ci": [
+          0.10256410256410256,
+          0.15885454739278748
+        ]
+      },
+      "control-005": {
+        "source_recordings": 75,
+        "draws": 20000,
+        "seed": 20261129,
+        "delta_definition": "Synthetic LM WER minus reference WER",
+        "delta_wer_95pct_ci": [
+          -0.013537906137184115,
+          0.0041262705721486536
+        ],
+        "candidate_wer_95pct_ci": [
+          0.09895833333333333,
+          0.15499555889672076
+        ],
+        "reference_wer_95pct_ci": [
+          0.10294117647058823,
+          0.1604480919868741
+        ]
+      },
+      "control-010": {
+        "source_recordings": 75,
+        "draws": 20000,
+        "seed": 20261129,
+        "delta_definition": "Synthetic LM WER minus reference WER",
+        "delta_wer_95pct_ci": [
+          -0.023090586145648313,
+          0.000942529297743316
+        ],
+        "candidate_wer_95pct_ci": [
+          0.09895833333333333,
+          0.15499555889672076
+        ],
+        "reference_wer_95pct_ci": [
+          0.10388437217705511,
+          0.17051542692151306
+        ]
+      },
+      "control-020": {
+        "source_recordings": 75,
+        "draws": 20000,
+        "seed": 20261129,
+        "delta_definition": "Synthetic LM WER minus reference WER",
+        "delta_wer_95pct_ci": [
+          -0.0074489631222438004,
+          0.0
+        ],
+        "candidate_wer_95pct_ci": [
+          0.09895833333333333,
+          0.15499555889672076
+        ],
+        "reference_wer_95pct_ci": [
+          0.10088774132721935,
+          0.15865395512239344
+        ]
+      }
+    },
+    "benchmark": {
+      "status": "complete",
+      "scores": {
+        "beam4": {
+          "clips": 1269,
+          "reference_words": 13851,
+          "word_errors": 1921,
+          "wer": 0.1386903472673453,
+          "raw_wer_diagnostic": 0.1387625442206339
+        },
+        "malsd": {
+          "clips": 1269,
+          "reference_words": 13851,
+          "word_errors": 1920,
+          "wer": 0.13861815031405675,
+          "raw_wer_diagnostic": 0.1386903472673453
+        },
+        "control-020": {
+          "clips": 1269,
+          "reference_words": 13851,
+          "word_errors": 2018,
+          "wer": 0.14569345173633672,
+          "raw_wer_diagnostic": 0.14569345173633672
+        },
+        "synthetic-020": {
+          "clips": 1269,
+          "reference_words": 13851,
+          "word_errors": 2009,
+          "wer": 0.14504367915673957,
+          "raw_wer_diagnostic": 0.14504367915673957
+        }
+      },
+      "comparisons": {
+        "beam4": {
+          "delta_errors": 88,
+          "delta_wer": 0.006353331889394268,
+          "paired_recording_bootstrap": {
+            "source_recordings": 768,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "Synthetic LM WER minus beam4 WER",
+            "delta_wer_95pct_ci": [
+              0.0031364282470075365,
+              0.009620860196913763
+            ],
+            "candidate_wer_95pct_ci": [
+              0.13530259109602386,
+              0.15480889416457486
+            ],
+            "reference_wer_95pct_ci": [
+              0.1294312951384346,
+              0.14802716076489508
+            ]
+          }
+        },
+        "malsd": {
+          "delta_errors": 89,
+          "delta_wer": 0.006425528842682839,
+          "paired_recording_bootstrap": {
+            "source_recordings": 768,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "Synthetic LM WER minus malsd WER",
+            "delta_wer_95pct_ci": [
+              0.003335472016047674,
+              0.009534612214066552
+            ],
+            "candidate_wer_95pct_ci": [
+              0.13530259109602386,
+              0.15480889416457486
+            ],
+            "reference_wer_95pct_ci": [
+              0.12929365956581992,
+              0.1480165790586333
+            ]
+          }
+        },
+        "control-020": {
+          "delta_errors": -9,
+          "delta_wer": -0.000649772579597141,
+          "paired_recording_bootstrap": {
+            "source_recordings": 768,
+            "draws": 20000,
+            "seed": 20261129,
+            "delta_definition": "Synthetic LM WER minus control-020 WER",
+            "delta_wer_95pct_ci": [
+              -0.002324930642420661,
+              0.0009927687435069268
+            ],
+            "candidate_wer_95pct_ci": [
+              0.13530259109602386,
+              0.15480889416457486
+            ],
+            "reference_wer_95pct_ci": [
+              0.1359276125730675,
+              0.15559791606950832
+            ]
+          }
+        }
+      },
+      "selection_sha256": "5ffac77897221a3d3558f98c19aa5c65e7ba1067473676df2ac067c10f5e0c3c",
+      "extra_25_minutes_included": false
+    },
+    "discovery_verification_sha256": "b16206d70cb0efca909cefa072731f1830fbfd1e03f4267095de1ef660059607",
+    "benchmark_verification_sha256": "8d8264b1a9de3428d4fb36952f52308c5047fbd3dfff52a86a43b32eb9a20dba"
+  }
 }
