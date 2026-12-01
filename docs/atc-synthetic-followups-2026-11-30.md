@@ -64,6 +64,16 @@ English was informational: voice 124/2,645 errors (4.6881%) versus fresh control
 
 No replication was launched, no model was promoted, and the 75-minute benchmark was not rerun. The approximately 25-minute extension remains excluded. Any further intervention requires a separately frozen experiment; this negative result does not justify relaxing admission or treating the generated data as a demonstrated gain.
 
+## Active follow-up: broader ATC text coverage
+
+A separate experiment has launched after the four negative acoustic follow-ups. Its frozen text inventory contains **12,000 distinct new candidates / 6,000 contrast pairs**, with 2,000 utterances per family and twelve phrase contexts per family instead of four. It adds controller/readback wording, frequency changes, altitude/pressure, speed/heading, taxi/runway instructions and approach reports. Fictional numbers and Gold TRAIN carrier/phonetic vocabulary are used; evaluation references and hypotheses are excluded from generation. A full independent mechanical exclusion and coverage audit passed. This is deterministic Data Designer generation, with no LLM-generated text or expert phraseology approval.
+
+The **24-utterance audio smoke test passed an independent audit of 72 source/clean/radio waveforms**. The bounded supervisor is continuing the 12,000-candidate generation with the same four stock Magpie voices and mild radio processing. Generation will take several hours. These are candidate counts; admitted utterance counts, durations and WER are not yet available. The first text export had repeated indices because of default batching; the guard rejected it before any audio request. Explicit full-inventory batching corrected the export, and all 12,000 distinct rows were rechecked.
+
+The planned treatment retains all 2,962 original admitted texts and adds new admitted texts, sampled uniformly inside the unchanged 10% synthetic source. Both arms retain 63% real ATC and 27% Gold TRAIN. This tests broader text coverage and changes how often individual old synthetic examples are sampled; it does not increase total synthetic source weight. The matched recipe remains 2,000 updates at peak LR 2e-6 from the incumbent. Training has not been submitted. Unchanged dual-recognizer and complete-pair admission, at least 3,000 new utterances, per-family/per-voice coverage gates, and full waveform auditing are required first.
+
+No extra WER gain is claimed. Any qualifying treatment still needs fixed-endpoint second-seed replication before a frozen 75-minute confirmation. The incumbent and extra-25-minute exclusion remain unchanged.
+
 ## Evidence and limitations
 
 The [aggregate evidence snapshot](../reports/atc-synthetic-followups-2026-11-30.json) records every development checkpoint score, model and prediction hashes, verification-receipt hashes, bootstrap comparisons and English scores. Completed study artifacts were independently aligned and rescored, and actual exported model hashes were verified.

@@ -1795,7 +1795,87 @@
   "extra_25_minutes_included": false,
   "model_promotion_performed": false,
   "new_release_benchmark_inference_performed": false,
-  "active_followup": null,
-  "updated_at": "2026-11-30T23:42:46.758790+00:00",
-  "next_experiment_status": "Not launched; any changed intervention requires a separately frozen design"
+  "active_followup": {
+    "campaign": "atc-text-coverage-2026-11-30-r1",
+    "status": "generation_launched_smoke_passed",
+    "as_of": "2026-12-01T00:04:22.485217+00:00",
+    "new_text_candidates": 12000,
+    "contrast_pairs": 6000,
+    "families": 6,
+    "contexts_per_family": 12,
+    "original_pool_texts_retained_in_planned_treatment": 2962,
+    "generator_type": "Deterministic Data Designer sampler/custom columns; no LLM text generation",
+    "voices": "Same four stock Magpie voices; no accent claim",
+    "text_audit": {
+      "status": "passed",
+      "candidates": 12000,
+      "pairs": 6000,
+      "candidate_sha256": "07d3461d252c74cfb7892cc4be55512c1636e765b5e5879ab41a3daee68f4160",
+      "source_pins_sha256": "33740b70dbb73d1764244ca311f218a82047daeb509aebc6b44ba1a15f0878f4",
+      "decontamination_sha256": "25c9567571a74ade39ba49ea839f33c8e02e8fa8fe62b6716ed60f39a9c95583",
+      "generator_sha256": "e6517332d4b6d3d17ab9def9a61b0a9487ed330e14241a0116b689f9aa47fa77",
+      "auditor_sha256": "40e0cf28f839e3d9a8f64ec1da52dc68bc2b1ce733fafe47332052db26ad021f",
+      "exclusion_controls_passed": 5,
+      "full_candidate_exclusion_checks": 12000,
+      "family_context_cells": 72,
+      "position_voice_snr_level_combinations_per_cell": 48,
+      "family_counts": {
+        "operator_identity": 2000,
+        "digit_sequence": 2000,
+        "number_rendering": 2000,
+        "phonetic_identifier": 2000,
+        "approach_report": 2000,
+        "short_clearance": 2000
+      },
+      "voice_counts": {
+        "Magpie-Multilingual.EN-US.Mia": 3008,
+        "Magpie-Multilingual.EN-US.Jason": 3040,
+        "Magpie-Multilingual.EN-US.Aria": 2992,
+        "Magpie-Multilingual.EN-US.Leo": 2960
+      },
+      "word_count_range": [
+        8,
+        20
+      ],
+      "synthetic_trigram_counts": {
+        "previous": 7581,
+        "new": 13343,
+        "new_not_in_previous": 8888
+      },
+      "semantic_disjointness_certified": false,
+      "audio_generated": false,
+      "training_eligible": false
+    },
+    "smoke_audio": {
+      "utterances": 24,
+      "waveforms_read": 72,
+      "status": "passed",
+      "receipt_sha256": "2a5865629ff117630fade9bcc890741bc38af41278fd03cd16cf94268c83943f"
+    },
+    "candidate_sha256": "07d3461d252c74cfb7892cc4be55512c1636e765b5e5879ab41a3daee68f4160",
+    "generation_code_freeze_sha256": "255fa9e4b712e3eac885febeda91e0b3ae6eb9dc6e3ca234b942f7001d5ef919",
+    "training_submitted": false,
+    "admitted_new_utterances": null,
+    "wer_result": null,
+    "planned_source_weights": {
+      "real": 0.63,
+      "gold_train": 0.27,
+      "synthetic": 0.1
+    },
+    "planned_training": {
+      "steps": 2000,
+      "peak_lr": 2e-06,
+      "seed": 42,
+      "global_batch": 16
+    },
+    "admission_minimums": {
+      "new_utterances": 3000,
+      "per_family": 250,
+      "per_voice": 250
+    },
+    "extra_25_minutes_included": false,
+    "model_promoted": false
+  },
+  "updated_at": "2026-12-01T00:04:22.485217+00:00",
+  "next_experiment_status": "Broader ATC text-coverage campaign launched; audio smoke passed; full generation and dual-recognizer admission pending before matched training."
 }
