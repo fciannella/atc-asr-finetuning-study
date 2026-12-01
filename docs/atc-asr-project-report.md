@@ -93,7 +93,7 @@ These results favor testing broader phrase coverage with the same synthetic samp
 
 The active experiment has a frozen inventory of 12,000 distinct fictional texts in 6,000 pairs. It expands from four to twelve contexts per family. The comparison keeps 63% public ATC/simulator, 27% Gold and 10% synthetic sampling fixed. Its treatment changes the contents of the synthetic pool. Both arms continue from the incumbent for 2,000 updates. The new pool requires complete pairs, two recognizers, waveform checks, at least 3,000 admitted new utterances and family and voice coverage thresholds. Any qualifying development gain must replicate at fixed endpoints with seed 43 before the core is evaluated. [Broader text experiment protocol](atc-synthetic-followups-2026-11-30.md#active-follow-up-broader-atc-text-coverage)
 
-At the December 1, 05:55 UTC snapshot, 7,629 of 12,000 hosted utterances had completed receipts. All recorded failures had been reconciled with completed receipts. Full dual-recognizer admission is pending.
+At the December 1, 07:10 UTC snapshot, 9,245 of 12,000 hosted utterances had completed receipts. All recorded failures had been reconciled with completed receipts. Full dual-recognizer admission is pending for that cohort.
 
 The separate quality diagnostic found that exact-value notation such as spoken thousands versus numerals can cause false disagreement. Across 2,643 complete early pairs, the diagnostic increased Whisper pair agreement from **1,047 to 1,388**. An audio-only Canary check agreed on 82 of 120 recovered pairs sampled from an earlier prefix. The value-preserving comparison is staged as a separate diagnostic. The original admission rules, training labels and WER scorer are still in use. Any effect on WER will require a training comparison.
 
@@ -121,7 +121,17 @@ Early Canary inference checked 8,939 clean clips in 8 minutes 47 seconds on four
 
 The matched comparison was resubmitted on December 1 at 06:09 UTC. The first preparation job stopped because two storage paths to the same audio resolved differently inside the container. A cluster probe confirmed file identity for all 7,984 paths. The retry passed preflight with byte-identical training manifests. The control pool has **2,962 synthetic utterances and 5,924 WAVs**. The treatment adds the **3,992** newly admitted utterances for a total of **6,954 utterances and 13,908 WAVs** in the same 10% synthetic sampling budget.
 
-As of 06:40 UTC, the fresh control had completed all 2,000 updates. Its best beam-4 checkpoint was step 500, with **143 errors on 1,104 development reference words (12.95% WER)** and 123 errors on the 2,645-word clean English diagnostic. The independent verifier rescored the results and checked the model hashes. The incumbent has 141 development errors, so the treatment needs at most 140 to advance to replication. Treatment preparation passed. Treatment scores and any change to the 75-minute WER remain pending.
+By 07:10 UTC, both eight-GPU arms had completed all 2,000 updates. Independent verification rescored the development results and rehashed both arms' checkpoints.
+
+| Model | Selected beam-4 checkpoint | Development errors / 1,104 words | Clean English errors / 2,645 words |
+| --- | ---: | ---: | ---: |
+| Incumbent | 3,000 | **141 (12.77% WER)** | 125 |
+| Fresh control | 500 | 143 (12.95%) | 123 |
+| Expanded synthetic pool | 1,000 | 142 (12.86%) | 130 |
+
+The expanded pool reduced development WER by 0.09 points versus the fresh control. The paired 95% interval for treatment minus control spans −0.82 to +0.65 points. The incumbent was one error better, so the treatment missed the requirement to beat both baselines. The comparison ended before second-seed replication or 75-minute confirmation. The incumbent retains the verified **13.8690%** core result.
+
+On the development error audit, the treatment had 28 number, 17 callsign or place, and nine phonetic-alphabet errors. RASR had 14, seven and four in the respective categories. Those three categories account for 29 of the 32 development errors separating the treatment and RASR. These are heuristic categories on the 100-clip development set. They motivate checking the synthetic pool for clear examples that the incumbent still confuses.
 
 A further three WER points on the frozen 13,851-word core requires **416 fewer word errors** than the incumbent, to at most **10.8656%**. Four points requires **555 fewer word errors**, to at most **9.8621%**. The development audit assigns 58 incumbent errors to numbers, callsigns or places, phonetics and ATC command terms. Matching RASR’s counts in those buckets would yield about 2.36 development WER points if all other errors stayed fixed. This frames the target while full matched training and evaluation determine the actual gain.
 
