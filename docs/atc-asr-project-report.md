@@ -2,6 +2,8 @@
 
 **Presentation brief · December 1, 2026**
 
+**Training-scope correction.** The reported specialist and P4 curriculum checkpoints used ATCOSIM and the public ATCO2 research sample during fine-tuning. Their scores are research results outside the Gold-and-project-generated-synthetic-only training scope.
+
 ## Executive summary
 
 We adapted NVIDIA Parakeet TDT 0.6B v3 for English-targeted air traffic control speech. On the fixed **75.76-minute ATCO2 evaluation package**, our selected checkpoint scored **13.8690% word error rate (WER)** against **15.1686% for RASR Parakeet v1**. That is **180 fewer word errors**, a **1.2995-point** absolute improvement and an **8.57% relative** reduction. RASR v1 remains ahead on our separate small development set. The fixed-core WER remains the verified result. A new treatment has qualified for independent development replication. [Verified head-to-head](atc-final-confirmation-2026-11-30.md) · [Follow-up results](atc-synthetic-followups-2026-11-30.md)
@@ -17,6 +19,8 @@ The new synthetic experiment generated and verified 2,304 utterances. Independen
 The proposed evaluation package has an approved internal-use license decision. The approved attachment, distribution link and updated Privacy evidence still need verification. Public model weights require a separate decision covering the checkpoint’s training-data and synthesis rights. [Release details](#4-can-we-release-the-model-eventually)
 
 ### P4 curriculum follow-up, December 1, 2026
+
+**Research comparison.** This P4 descendant used both excluded corpora in its real-speech stage. Archived P4 also inherits machine-labeled ATCO2 Silver training.
 
 A descendant of archived P4 reached **15.0170% WER** on the fixed 75.76-minute benchmark, ahead of **15.1686%** for RASR Parakeet v1. Both beam-4 scores used the same 1,269 clips and 13,851 reference words. P4 made 2,080 word errors and RASR made 2,101, a difference of **21 errors and 0.1516 WER points**. The paired 95% interval for P4 minus RASR was **−0.71 to +0.40 points** across 768 source recordings. The matched greedy scores were 15.3924% for P4 and 15.7028% for RASR. The separate specialist described above scored 13.8690%. [Fixed benchmark and comparator](atc-final-confirmation-2026-11-30.md)
 
