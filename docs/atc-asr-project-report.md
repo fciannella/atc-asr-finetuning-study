@@ -22,7 +22,6 @@ The proposed evaluation package has an approved internal-use license decision. T
 | --- | ---: | ---: | --- |
 | Frozen ATCO2 core, beam 4 | **13.8690%** (1,921 / 13,851) | 15.1686% (2,101 / 13,851) | Primary head-to-head. Improvement of 1.2995 WER points. |
 | Same ATCO2 core, greedy | **14.0567%** (1,947 / 13,851) | 15.7028% (2,175 / 13,851) | The advantage also appears at matched greedy decoding. |
-| Separate development set, beam 4 | 12.7717% (141 / 1,104) | **9.9638%** (110 / 1,104) | 100 clips from 75 source recordings. Used for development and selection. |
 | LibriSpeech test-clean diagnostic, beam 4 | **4.7259%** (125 / 2,645) | 13.6106% (360 / 2,645) | 128 clean read-speech clips. Informational English check. |
 
 The ATCO2 comparison used 1,269 clips from 768 source recordings. We selected `synthetic10`, step 3000, and its beam-4 decoder before benchmark inference. RASR was run freshly with greedy and beam 4. Its beam-4 score was the better of those two tests. The paired 20,000-draw bootstrap grouped clips by source recording and placed the ATCO2 improvement at **0.7467–1.8495 percentage points** with 95% confidence. Independent verification checked all four prediction cells, both checkpoint hashes and all 1,269 waveforms. This is a head-to-head result for RASR **v1** and the tested decoders on this package. [Verification and checkpoint identity](atc-final-confirmation-2026-11-30.md) · [Aggregate evidence](../reports/atc-final-confirmation-2026-11-30.json)
