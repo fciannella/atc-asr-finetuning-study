@@ -1,0 +1,108 @@
+# Air traffic control speech recognition study
+
+**Presentation brief · December 1, 2026**
+
+## Executive summary
+
+We adapted NVIDIA Parakeet TDT 0.6B v3 for English-targeted air traffic control speech. On the fixed **75.76-minute ATCO2 evaluation package**, our selected checkpoint scored **13.8690% word error rate (WER)** against **15.1686% for RASR Parakeet v1**. That is **180 fewer word errors**, a **1.2995-point** absolute improvement and an **8.57% relative** reduction. RASR v1 remains ahead on our separate small development set. The completed follow-ups have yet to show a further WER gain. [Verified head-to-head](atc-final-confirmation-2026-11-30.md) · [Follow-up results](atc-synthetic-followups-2026-11-30.md)
+
+The winning recipe combined overlap-filtered public ATC and simulator speech, a distinct human-accepted Gold training set, and a small share of targeted synthetic speech. We selected the checkpoint on development data and evaluated both systems on the same frozen recordings, references, runtime, normalization and decoder settings. A public weights release is **not cleared**. The public research report and the proposed licensed evaluation package have separate scopes from model-weight distribution.
+
+## 1. What we measured
+
+| Evaluation | Our checkpoint | RASR Parakeet v1 | Interpretation |
+| --- | ---: | ---: | --- |
+| Frozen ATCO2 core, beam 4 | **13.8690%** (1,921 / 13,851) | 15.1686% (2,101 / 13,851) | Primary head-to-head. Improvement of 1.2995 WER points. |
+| Same ATCO2 core, greedy | **14.0567%** (1,947 / 13,851) | 15.7028% (2,175 / 13,851) | The advantage also appears at matched greedy decoding. |
+| Separate development set, beam 4 | 12.7717% (141 / 1,104) | **9.9638%** (110 / 1,104) | 100 clips from 75 source recordings. Used for development and selection. |
+| LibriSpeech test-clean diagnostic, beam 4 | **4.7259%** (125 / 2,645) | 13.6106% (360 / 2,645) | 128 clean read-speech clips. Informational English check. |
+
+The ATCO2 comparison used 1,269 clips from 768 source recordings. We selected `synthetic10`, step 3000, and its beam-4 decoder before benchmark inference. RASR was run freshly with greedy and beam 4. Its beam-4 score was the better of those two tests. The paired 20,000-draw bootstrap grouped clips by source recording and placed the ATCO2 improvement at **0.7467–1.8495 percentage points** with 95% confidence. Independent verification checked all four prediction cells, both checkpoint hashes and all 1,269 waveforms. This is a head-to-head result for RASR **v1** and the tested decoders on this package. [Verification and checkpoint identity](atc-final-confirmation-2026-11-30.md) · [Aggregate evidence](../reports/atc-final-confirmation-2026-11-30.json)
+
+Older results near 20% involve different checkpoints, evaluation packages or decoding protocols. Treat those as historical context and use the matched 1.2995-point difference in the presentation. The ATCO2 package was inspected in earlier work. The exclusion audit reduces known overlap within its coverage, with residual uncertainty about complete training and teacher ancestry. The English check covers a small clean subset and gives no estimate for multilingual or noisy operational traffic. [Overlap audit](atco2-training-overlap-audit-2026-11-06.md) · [English diagnostic](atc-synthetic-followups-2026-11-30.md#english-check-of-the-incumbent)
+
+## 2. How we got to the winning checkpoint
+
+| Stage | Selected checkpoint | Adaptation recipe |
+| --- | ---: | --- |
+| Real ATC adaptation | 45,000 steps | Adapted pretrained Parakeet TDT 0.6B v3 on filtered public ATC and ATCOSIM speech. |
+| Recovery with Gold and English | 1,250 steps | 20% filtered public ATC/simulator, 30% human-accepted Gold TRAIN, 50% general-English replay. |
+| First targeted synthetic pilot | 1,500 steps | 40% filtered public ATC/simulator, 30% Gold TRAIN, 20% English replay, 10% pilot synthetic. |
+| Final ATC-focused stage | **3,000 steps** | **63% filtered public ATC/simulator, 27% Gold TRAIN, 10% new synthetic**. The final sampler used only these three sources. |
+
+Percentages are sampling probabilities. Each stage inherits its parent’s weights, so pool hours across stages overlap. The final-stage matched control reached 145 development errors. The 10% synthetic arm reached 141. The 30% arm reached 145. This supports the selection of the tested 10% recipe. Only the selected model was confirmed against RASR on the 75-minute core, so the contribution of each individual intervention to the full 1.2995-point advantage remains unquantified. [Training recipe and verified comparisons](atc-final-confirmation-2026-11-30.md#selected-checkpoint-and-training)
+
+The improvement combines domain adaptation, label quality and experiment design. We filtered known evaluation overlap, separated Gold TRAIN from the evaluation package, targeted ATC error families and selected the checkpoint before the final comparison. The final arm had no general-English replay. Its earlier stages did, and the original multilingual Parakeet pretraining is inherited. P4/N4, the older broad Silver branch and the extra Jacktol comparison are outside the selected checkpoint’s lineage. [Winning lineage and RASR data table](atc-final-confirmation-2026-11-30.md#training-datasets-rasr-v1-versus-our-winning-checkpoint)
+
+### Synthetic speech
+
+We built fictional ATC contrast pairs for operator names, digit sequences, number renderings, phonetic identifiers, approach reports and short clearances. Gold TRAIN vocabulary and generic phrase templates supplied the inputs. Evaluation references, hypotheses, recorded audio and their exact identifiers were excluded from generation. The winning expansion synthesized four stock Magpie voices and derived clean and radio-style versions with a 300–3,400 Hz bandpass and Gaussian noise at 20, 25 or 30 dB SNR. Audio and recognizer checks retained the original prompts as labels, with both members of a pair required to pass. These are automatically checked labels. [Synthetic inventory and methodology](atc-final-confirmation-2026-11-30.md#total-synthetic-data-in-the-winning-lineage)
+
+| Batch in the winning lineage | Generated | Admitted source utterances | Clean/radio training rows |
+| --- | ---: | ---: | ---: |
+| Initial Magpie and Qwen pilot | 642 | 330 (306 Magpie, 24 Qwen) | 660 |
+| Magpie expansion used in the final stage | 6,000 | 2,962 | 5,924 |
+| **Total** | **6,642** | **3,292** | **6,584** |
+
+The admitted pools contain approximately 3.94 unique source audio hours, or 7.88 hours counting both variants. The first 330 utterances enter through the parent checkpoint. The final stage uses the new 2,962-utterance pool. These are inventory counts and do not enumerate individual optimizer draws. Qwen contributed 24 admitted utterances to the winning lineage. Later larger Qwen experiments did not replace the incumbent. [Synthetic follow-ups](atc-synthetic-followups-2026-11-30.md)
+
+## 3. Datasets and rights
+
+### Our checkpoint and benchmark
+
+| Asset | What we used | License or evidence needed |
+| --- | --- | --- |
+| NVIDIA Parakeet TDT 0.6B v3 | Pretrained base checkpoint. The publisher names Granary and NeMo ASR Set 3.0 among its base training datasets. | The published checkpoint is CC BY 4.0. Preserve NVIDIA attribution, the license, and an indication of changes for a release relying on that grant. Rights for subsequent adaptation inputs require their own review. [NVIDIA model card](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) · [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en) |
+| Filtered public ATC and ATCOSIM | 8,401 manifest rows / 9.7583 h, from `jlvdoorn/atco2-asr-atcosim` and `jlvdoorn/atco2-asr`. The 8,022 distinct audio identities include simulator recordings of human speech. The additional 379 rows duplicate audio already in the combined source. | The original ATCOSIM terms permit R&D, including commercial R&D, and internal redistribution with the notice. They give corpus distribution permission to ELRA and subsidiaries. The ATCO2 project describes its public one-hour sample as an English ATC ASR development/evaluation resource for research. Confirm exact pinned split terms and any direct permissions. A Hub mirror or companion software license is insufficient to establish rights for these recordings or trained weights. [ATCOSIM rights holders’ terms](https://www2.spsc.tugraz.at/databases/ATCOSIM/DOC/license.txt) · [ATCO2 project terms](https://atco2.org/data) · [Combined mirror](https://huggingface.co/datasets/jlvdoorn/atco2-asr-atcosim) · [ATCO2 mirror](https://huggingface.co/datasets/jlvdoorn/atco2-asr) |
+| Human-accepted Gold TRAIN | 798 clips / 54.458 min in the recovery, pilot and final stages. Derived from ELDA/ELRA ATCO2. | The executed ELDA agreement and any amendments or direct permissions govern the licensed source. Confirm rights for training, use of derived vocabulary, and the contemplated distribution of weights. The sample license below addresses the evaluation package. [ATCO2 project](https://atco2.org/data) |
+| English replay and diagnostic | Earlier replay pool of 90,070 crops / 314.7212 h, all from LibriSpeech `train-clean-360` in the verified per-shard source metadata. The English diagnostic uses a separate `test-clean` subset. | OpenSLR publishes LibriSpeech under CC BY 4.0. Include its attribution in the release review. [OpenSLR SLR12](https://www.openslr.org/12) |
+| Magpie and Qwen synthetic audio | Hosted Magpie stock voices for most admitted speech. Qwen3-TTS VoiceDesign and Base with fictional voices contributed a small pilot subset. | Qwen publishes the two model variants under Apache 2.0. For Magpie, confirm the terms and entitlement of the actual hosted generation route and any rights over training on and distributing results derived from its outputs. NVIDIA’s published API Trial Terms address generated content and impose restrictions if that agreement applies. The self-hosted pilot has a separate platform and model license context. [Qwen VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) · [Qwen Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) · [NVIDIA API Trial Terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) · [NVIDIA Magpie container terms](https://catalog.ngc.nvidia.com/orgs/nim/nvidia/containers/magpie-tts-multilingual) |
+| ATCO2 core evaluation package | 1,269 cropped 16 kHz mono PCM WAVs and one repackaged metadata CSV. Human-accepted transcripts were normalized. 4,545.6875 seconds / 75.7615 minutes. Contains recorded human voices and provenance metadata. | Release decision for the package uses **NVIDIA Sample Data License (2025.10.22) [FINAL]**, with the approved copy and distribution link to be attached and verified. The stated use is internal evaluation and testing. Exact source attribution is required. [ATCO2 source](https://atco2.org/data) · [Package and overlap evidence](atco2-overlap-removed-release-2026-11-13.md) |
+
+The approved intended-use wording for the evaluation package is “For internal evaluation and testing of NVIDIA technologies on Air Traffic Control speech, subject to the accompanying NVIDIA Sample Data License.” Package release requires the matching card, approved license attachment and refreshed checksum for the complete archive. The data payload was verified independently. Its metadata CSV SHA-256 is `aa0047a5382a1ef0673622298dd45c45c495ab8f3b2db50dfdf38ec0284156ca`. The benchmark manifest SHA-256 is `1c81a09221b9bf968d0978d70f8ddef8d4322767fada81852f668d60f6afef27`. These identify different artifacts. [Evaluation identity](atc-final-confirmation-2026-11-30.md#evaluation-package-and-evidence)
+
+Filtering removed annotated crosstalk, non-English segments, unaccepted transcripts, invalid crop boundaries and empty normalized references. The original candidate evaluation set contained 1,908 segments. The public ATCO2 and Jacktol audits excluded an additional 639, leaving the 1,269-clip benchmark. The proposed 25-minute extension contained 393 clips before exclusions and 234 clips or 14.8796 minutes afterward. Those surviving clips were previously used for P4/N4 training. The extension remains outside the benchmark and the proposed core release. English-targeted filtering and human acceptance allow residual mixed-language speech and transcript errors. [Overlap-removed evaluation package](atco2-overlap-removed-release-2026-11-13.md)
+
+### RASR Parakeet v1
+
+RASR v1 starts from the same Parakeet architecture and reports a 200,000-row noisy RadioTalk subset synthesized with Tada, plus public ATCO2 and ATCO2+ATCOSIM training sources weighted 10× each versus RadioTalk’s 1×. Its public RadioTalk data card describes rows as utterance/channel-variant pairs. The unique underlying utterance count and selected-subset hours are unavailable. RASR’s v1 card reports Llama 3.2 for synthetic text and releases its checkpoint under the Llama 3.2 Community License. Linked RadioTalk metadata names Qwen3 as a text generator, so the exact selected-subset generator lineage remains unresolved. This project did not use RadioTalk or RASR weights for adaptation. RASR v2’s additional US tower data is outside this comparison. [Pinned RASR v1 model card](https://huggingface.co/twangodev/rasr-parakeet-v1/blob/1faf953af2f07946566ff426e4609d0325f61b33/README.md) · [Noisy RadioTalk](https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-noisy) · [Clean RadioTalk](https://huggingface.co/datasets/twangodev/radiotalk-us-audio-tada-clean)
+
+## 4. Can we release the model eventually?
+
+**Possibly, after a separate rights and release decision for the exact checkpoint.** The starting weights have a published CC BY 4.0 grant. The selected checkpoint also inherits training from the filtered public ATC and simulator sources, licensed ELDA Gold TRAIN, English replay and the Magpie/Qwen pilot. The base license and the settled evaluation-package license do not establish a public release grant for those downstream weights. The rights holders’ ATCOSIM notice addresses use and corpus redistribution. It leaves the proposed distribution of model weights unresolved. The actual internal or enterprise entitlement for hosted Magpie must also be identified before interpreting any public terms as binding on this run. [Parakeet model license](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) · [ATCOSIM terms](https://www2.spsc.tugraz.at/databases/ATCOSIM/DOC/license.txt) · [NVIDIA service terms](https://developer.nvidia.com/legal/terms)
+
+The release decision should bind the exact checkpoint hash, intended audience, usage and distribution channel. The evidence package should include the executed ELDA terms and any amendments covering Gold adaptation, the ATCOSIM and research-sample release analysis, the terms of the actual Magpie route, the Qwen and LibriSpeech notices, and the internal model release decision. Recorded human voices and transcripts also warrant the applicable privacy and memorization review. If the existing lineage cannot be cleared, a separately trained checkpoint starting from public Parakeet with explicitly cleared data and synthesis terms is a viable release path. That new checkpoint would need its own verification and WER confirmation.
+
+## 5. What we tried after the win
+
+| Follow-up | Verified outcome |
+| --- | --- |
+| Matched 326-text Qwen and stronger radio branches | 146 and 144 development errors versus 145 matched control and 141 incumbent. |
+| Stronger radio on the full synthetic pool | 143 errors versus 145 matched control and 141 incumbent. |
+| Gentler learning rate on the full pool | Radio 144 versus 140 matched control and 141 incumbent. The one-error control difference did not establish an additional gain. |
+| Full-pool Qwen substitution | 1,802 Qwen utterances with 1,160 unchanged Magpie fallbacks. Voice arm scored 144 versus fresh control 140. General-English scores were similar. |
+| 4-gram LM with the 12,000 new synthetic texts | 139 versus 141 development errors, then **14.5044% versus 13.8690%** on the core. The LM added 88 errors, driven by more deletions. |
+
+These results favor testing broader phrase coverage with the same synthetic sampling weight. They give no measured extra WER gain from stronger noise, a Qwen substitution or the tested LM configuration. [Follow-ups and full comparison tables](atc-synthetic-followups-2026-11-30.md)
+
+### Work in progress
+
+The active experiment has a frozen inventory of 12,000 distinct fictional texts in 6,000 pairs. It expands from four to twelve contexts per family. The comparison keeps 63% public ATC/simulator, 27% Gold and 10% synthetic sampling fixed. Its treatment changes the contents of the synthetic pool. Both arms continue from the incumbent for 2,000 updates. The new pool requires complete pairs, two recognizers, waveform checks, at least 3,000 admitted new utterances and family and voice coverage thresholds. Any qualifying development gain must replicate at fixed endpoints with seed 43 before the core is evaluated. Training and new WER are pending. [Broader text experiment protocol](atc-synthetic-followups-2026-11-30.md#active-follow-up-broader-atc-text-coverage)
+
+At the December 1, 03:15 UTC snapshot, 4,290 of 12,000 hosted utterances had completed receipts, including recovered items. These are generation counts. Full dual-recognizer admission is pending.
+
+The separate quality diagnostic found that exact-value notation such as spoken thousands versus numerals can cause false disagreement. In a 1,401-pair prefix, the diagnostic increased Whisper pair agreement from 556 to 742. An audio-only Canary check agreed on 82 of 120 sampled recovered pairs under the exact-value comparison. A later 191-pair Whisper check increased agreement from 74 to 95. Value-preserving comparison is staged separately. It leaves the original admission rules, training labels and WER scorer unchanged, and its coverage gain is evidence about candidate admission rather than WER.
+
+Hosted generation measured 21.76 completed utterances per minute over 400 consecutive utterances. Median time from the final synthesis attempt to source was 3.29 seconds, local audio preparation 0.025 seconds, and the two Whisper checks 2.70 and 0.51 seconds. A shared two-second request-start interval and retries add batch time. A self-hosted one-A100 Magpie throughput benchmark is in preparation. A prior Qwen job generated 2,544 new utterances on eight A100s in 40 minutes before independent QC. Generation throughput and model accuracy are separate measurements. [Qwen experiment](atc-synthetic-followups-2026-11-30.md#completed-full-pool-qwen-experiment)
+
+A further three WER points on the frozen 13,851-word core requires **416 fewer word errors** than the incumbent, to at most **10.8656%**. Four points requires **555 fewer word errors**, to at most **9.8621%**. The development audit assigns 58 incumbent errors to numbers, callsigns or places, phonetics and ATC command terms. Matching RASR’s counts in those buckets would yield about 2.36 development WER points if all other errors stayed fixed. This frames the target while full matched training and evaluation determine the actual gain.
+
+## 6. Presentation sequence
+
+1. **Result.** 13.87% versus 15.17% WER on the fixed 75.76-minute package, with 180 fewer errors and a paired interval favoring our checkpoint.
+2. **Recipe.** Filtered ATC and simulator speech, separate human-accepted Gold TRAIN, and tightly checked synthetic contrast pairs. The 10% synthetic mix selected better than the 30% mix on development.
+3. **Scope.** RASR v1 still leads on the small development set. The 25-minute proposal is separate. The clean English check is informational.
+4. **What comes next.** Broader ATC phrase coverage, unchanged scoring, a fresh matched control and second-seed replication before core confirmation.
+5. **Release.** The verified aggregate study can be shared through this repository. The evaluation package has its own approved internal-use license. The checkpoint needs a separate release decision tied to its data lineage and hash.
+
+ATCO2 Project Data, ELRA catalogue (http://catalog.elra.info), ISLRN: 589-403-577-685-7, ELRA ID: ELRA-S0484.
