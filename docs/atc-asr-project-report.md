@@ -16,6 +16,14 @@ The new synthetic experiment generated and verified 2,304 utterances. Independen
 
 The proposed evaluation package has an approved internal-use license decision. The approved attachment, distribution link and updated Privacy evidence still need verification. Public model weights require a separate decision covering the checkpoint’s training-data and synthesis rights. [Release details](#4-can-we-release-the-model-eventually)
 
+### P4 curriculum follow-up, December 1, 2026
+
+A descendant of archived P4 reached **15.0170% WER** on the fixed 75.76-minute benchmark, ahead of **15.1686%** for RASR Parakeet v1. Both beam-4 scores used the same 1,269 clips and 13,851 reference words. P4 made 2,080 word errors and RASR made 2,101, a difference of **21 errors and 0.1516 WER points**. The paired 95% interval for P4 minus RASR was **−0.71 to +0.40 points** across 768 source recordings. The matched greedy scores were 15.3924% for P4 and 15.7028% for RASR. The separate specialist described above scored 13.8690%. [Fixed benchmark and comparator](atc-final-confirmation-2026-11-30.md)
+
+The adapted P4 checkpoint came from 5,000 updates on 8,401 filtered real and simulator rows (9.7583 hours), then 2,000 updates of a refinement that sampled 63% real, 27% human-accepted Gold, and 10% synthetic speech. Its synthetic pool included 788 newly screened Magpie utterances. The development score moved from 19.66% for archived P4 to 16.03% after the real-only stage and 13.50% after refinement. The refinement reduced deletions from 48 to 21 while retaining 106 substitutions. RASR's development WER was 9.96%. [Training data and rights](#3-datasets-and-rights)
+
+The checkpoint was sealed using development scores before the 75-minute inference. The benchmark includes 528 clips that were used to select P4's Silver parent. On those clips, P4 made 827 errors and RASR made 840. On the 741 clips with no recording match in the audited manifests, P4 made 1,253 errors and RASR made 1,261. The headline scores use all 1,269 clips. The result is a numerical benchmark win under inherited selection exposure. Commercial use and weight distribution require separate clearance for the training-data and synthesis lineage. [P4 lineage and overlap](checkpoint-comparison-n4-p4.md) · [Release requirements](#4-can-we-release-the-model-eventually)
+
 ## 1. What we measured
 
 | Evaluation | Our checkpoint | RASR Parakeet v1 | Interpretation |
