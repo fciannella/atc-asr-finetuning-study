@@ -10,9 +10,9 @@ The winning recipe combined overlap-filtered public ATC and simulator speech, a 
 
 ## Current status
 
-**December 1, 2026 · 06:27 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
+**December 1, 2026 · 06:29 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
 
-The new synthetic experiment generated and verified 2,304 utterances. Independent recognition checks retained 394 complete pairs. The matched control and treatment both use 2,962 synthetic utterances with the same voice distribution and training recipe. The first smoke run reached step 20, then stopped when its verifier could not import a dependency. The replayed check passed after the dependency was restored. The fresh control passed data preparation and is queued behind an in-progress diagnostic on the synthetic audio. WER results from the new comparison are pending.
+The new synthetic experiment generated and verified 2,304 utterances. Independent recognition checks retained 394 complete pairs. The matched control and treatment both use 2,962 synthetic utterances with the same voice distribution and training recipe. The first smoke run reached step 20, then stopped when its verifier could not import a dependency. The replayed check passed after the dependency was restored. The fresh control passed data preparation and its eight-GPU smoke test is running. A separate diagnostic on the screened synthetic audio found that the incumbent usually transcribed `um` as `ahm`. It produced zero exact cue omissions on both audio versions of the same pair. WER results from the new training comparison are pending.
 
 The proposed evaluation package has an approved internal-use license decision. The approved attachment, distribution link and updated Privacy evidence still need verification. Public model weights require a separate decision covering the checkpoint’s training-data and synthesis rights. [Release details](#4-can-we-release-the-model-eventually)
 
