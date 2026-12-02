@@ -18,6 +18,21 @@ The new synthetic experiment generated and verified 2,304 utterances. Independen
 
 The proposed evaluation package has an approved internal-use license decision. The approved attachment, distribution link and updated Privacy evidence still need verification. Public model weights require a separate decision covering the checkpoint’s training-data and synthesis rights. [Release details](#4-can-we-release-the-model-eventually)
 
+### Archived P4 with Gold and project-generated synthetic speech
+
+Both arms completed 2,000 updates from archived P4, which carries its licensed Silver training lineage. The Gold-only control used 639 human-accepted clips from the original Gold package. The treatment drew 80% from those clips and 20% from the existing project-generated Magpie pool of 2,962 utterances and 5,924 clean and radio waveforms.
+
+| Model | Selected update | Errors on 1,104 development words | Beam-4 WER |
+| --- | ---: | ---: | ---: |
+| Archived P4 | — | 217 | 19.66% |
+| Gold-only | 1,000 | 186 | 16.85% |
+| Gold plus synthetic | 2,000 | 184 | 16.67% |
+| RASR Parakeet v1 | — | 110 | 9.96% |
+
+The synthetic arm made two fewer development errors than the control, an improvement of 0.18 WER points. The paired 95% recording-bootstrap interval for treatment minus control was −1.25 to +0.85 points. Both checkpoints were selected on this development set.
+
+The development-selected Gold-plus-synthetic checkpoint scored **17.66% beam-4 WER** on the fixed 75.76-minute benchmark, compared with **15.17%** for RASR. It made **2,446 versus 2,101 errors** on 13,851 words, a gap of **2.49 WER points** with a paired 95% recording-bootstrap interval of **+1.76 to +3.24 points**. The 25-minute extension stayed outside this comparison. The tested core includes 528 clips used during P4's historical Silver-parent selection. The fixed benchmark evaluated the selected treatment checkpoint, so the direct Gold-only comparison is limited to development.
+
 ### P4 curriculum follow-up, December 1, 2026
 
 **Research comparison.** This P4 descendant used both excluded corpora in its real-speech stage. Archived P4 also inherits machine-labeled ATCO2 Silver training.
