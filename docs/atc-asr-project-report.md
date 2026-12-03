@@ -29,6 +29,8 @@ Shortening the prompts produced 44 accepted clean/radio pairs from 165 synthetic
 
 A paired follow-up compared uniform Gold clip sampling with inverse-square-root weighting by the number of clips from each recording. Both arms used the same starting checkpoint, Gold and synthetic audio, training schedule and decoder. A replay verified identical synthetic sample order across 32,000 draws per arm. The share of Gold draws from recordings represented by one clip rose from 33.8% to 44.2%. Both arms finished at **159 reviewed development errors**, and the locked benchmark stayed closed.
 
+A conditional blank-score adjustment in the transducer decoder tied the incumbent at 157 reviewed development errors. A matched joiner-training pilot then compared reference likelihood with minimum expected word error on 149 approved Gold clips from recordings reserved for the new updates. The reference-likelihood control tied the incumbent at 194 errors across 1,917 words. Minimum expected word-error training made 195 errors, with one additional substitution. Both training arms stopped before reviewed development and the locked benchmark.
+
 ### Earlier research status
 
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
