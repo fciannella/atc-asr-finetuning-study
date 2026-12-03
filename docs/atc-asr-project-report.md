@@ -31,6 +31,8 @@ A paired follow-up compared uniform Gold clip sampling with inverse-square-root 
 
 A conditional blank-score adjustment in the transducer decoder tied the incumbent at 157 reviewed development errors. A matched joiner-training pilot then compared reference likelihood with minimum expected word error on 149 approved Gold clips from recordings reserved for the new updates. The reference-likelihood control tied the incumbent at 194 errors across 1,917 words. Minimum expected word-error training made 195 errors, with one additional substitution. Both training arms stopped before reviewed development and the locked benchmark.
 
+An equal-weight shared transducer beam tested the phonetic and insertion checkpoints together. It made 193 versus 194 incumbent errors on the reserved Gold training clips and tied at 157 errors on reviewed development. The independent recount found two fewer substitutions and two additional deletions. The benchmark stayed closed.
+
 ### Earlier research status
 
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
