@@ -27,7 +27,7 @@ This branch starts from archived P4 with its licensed Silver training lineage. L
 
 Shortening the prompts produced 44 accepted clean/radio pairs from 165 synthetic excerpts of six to ten words. The training pool contained 43 of those pairs. It corrected one additional substitution on the targeted vocabulary versus the incumbent while making one more error overall. The fixed benchmark stayed closed for both revoice runs. Model selection uses the 100-clip reviewed development set. Seventeen clips were previously used for Silver-parent validation. Advancement requires 156 development errors or fewer.
 
-A paired follow-up is in progress. Both arms start from the same checkpoint and use the same Gold and synthetic audio, training schedule and decoder. One draws Gold clips uniformly. The other gives each Gold clip a weight proportional to the inverse square root of the number of clips from its recording. A 2,048-draw sampler check reproduced the same ordered synthetic samples in both arms. The share of Gold draws from recordings represented by one clip rose from 34.1% to 43.8%. Both arms passed their multi-GPU restart tests.
+A paired follow-up compared uniform Gold clip sampling with inverse-square-root weighting by the number of clips from each recording. Both arms used the same starting checkpoint, Gold and synthetic audio, training schedule and decoder. A replay verified identical synthetic sample order across 32,000 draws per arm. The share of Gold draws from recordings represented by one clip rose from 33.8% to 44.2%. Both arms finished at **159 reviewed development errors**, and the locked benchmark stayed closed.
 
 ### Earlier research status
 
