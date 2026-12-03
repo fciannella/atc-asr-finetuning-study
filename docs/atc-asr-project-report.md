@@ -12,6 +12,25 @@ The winning recipe combined overlap-filtered public ATC and simulator speech, a 
 
 ## Current status
 
+### Training restricted to the approved data scope · December 3, 2026
+
+The best verified checkpoint in this branch scores **15.3346% WER** on the frozen 75.76-minute ATCO2 core, against **15.0170% for RASR Parakeet v1**. That is **2,124 versus 2,080 errors** across the same 1,269 clips and 13,851 reference words. Beating RASR requires 2,079 errors or fewer. The candidate uses beam 16 with a fixed Gold-trained trigram reranker. The strongest tested RASR result uses native beam 16. Both use the same normalized references. The core has 528 clips previously used to select the historical Silver parent. The other 741 clips have no recording match in the audited manifests. The proposed extension remains separate.
+
+This branch starts from archived P4 with its licensed Silver training lineage. Later training uses 639 approved Gold training clips and project-generated synthetic audio. The comparison excludes additional public ATCO2 and ATCOSIM training data, general-English replay and the proposed evaluation extension. Weight distribution still requires separate clearance. [Training scope and release requirements](#4-can-we-release-the-model-eventually)
+
+| Reviewed development condition | Errors on 1,104 words |
+| --- | ---: |
+| Best verified checkpoint for this training scope | **157** |
+| Matched original-radio continuation | 159 |
+| Matched full-utterance Gold revoices | 163 |
+| Matched short Gold excerpts | 158 |
+
+Shortening the prompts produced 44 accepted clean/radio pairs from 165 synthetic excerpts of six to ten words. The training pool contained 43 of those pairs. It corrected one additional substitution on the targeted vocabulary versus the incumbent while making one more error overall. The fixed benchmark stayed closed for both revoice runs. Model selection uses the 100-clip reviewed development set. Seventeen clips were previously used for Silver-parent validation. Advancement requires 156 development errors or fewer.
+
+A paired follow-up is in progress. Both arms start from the same checkpoint and use the same Gold and synthetic audio, training schedule and decoder. One draws Gold clips uniformly. The other gives each Gold clip a weight proportional to the inverse square root of the number of clips from its recording. A 2,048-draw sampler check reproduced the same ordered synthetic samples in both arms. The share of Gold draws from recordings represented by one clip rose from 34.1% to 43.8%. Both arms passed their multi-GPU restart tests.
+
+### Earlier research status
+
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
 
 The new synthetic experiment generated and verified 2,304 utterances. Independent recognition checks retained 394 complete pairs. The matched control and treatment both use 2,962 synthetic utterances with the same voice distribution and training recipe. The first smoke run reached step 20, then stopped when its verifier could not import a dependency. The replayed check passed after the dependency was restored. The fresh control completed all 2,000 updates. Its independently verified best checkpoint scored **140 errors on 1,104 development words (12.68% WER)**, one fewer than the incumbent. The paired 95% interval for control minus incumbent spans −0.73 to +0.55 WER points. The omission-targeted treatment scored **137 errors on 1,104 development words (12.41% WER)** at step 1,000. This is three fewer errors than the control and four fewer than the incumbent. The fixed-endpoint seed-43 replication control passed its smoke test and reached **1,630 of 2,000 updates on eight A100 GPUs** as of 07:58 Pacific. The treatment is queued behind the control and its evaluation. The saved configurations and all 16 rank receipts confirm both arms use the same training settings and 5,924 synthetic waveform rows. The synthetic manifests are the experimental difference. A separate diagnostic on the screened synthetic audio found that the incumbent usually transcribed `um` as `ahm`. It produced zero exact cue omissions on both audio versions of the same pair. The paired 95% interval for treatment minus control spans −1.09 to +0.37 WER points. The fixed-core result still awaits any qualifying replicated candidate.
