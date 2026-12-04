@@ -37,6 +37,10 @@ An equal-weight shared transducer beam tested the phonetic and insertion checkpo
 
 A matched continuation tested targeted synthetic name pronunciation. OCI rendered 320 fictional operator-name utterances with stock voices. Blind screening of clean and radio audio retained 79 complete Qantas pairs. The continuation combined those pairs with 31 recovered facility-name pairs and replaced 220 of the matched control’s 384 target radio waveforms. Both continuations used the same approved Gold clips and background synthetic audio. After 1,000 updates, the challenger made 157 reviewed development errors with the frozen decoder. The matched original-radio control made 158 and the incumbent made 156. All three made two errors on the 25 target-name occurrences. The locked benchmark stayed closed.
 
+A matched numeric-field continuation used OCI-generated runway and flight-level utterances. Screening sealed 17 of 160 contrast pairs. After 1,000 updates the challenger made 157 reviewed development errors, compared with 158 for the original-radio control and 156 for the incumbent. Each system missed two runway fields and correctly decoded the one qualifying flight-level field. This branch stopped at development.
+
+A four-view replay found correct numeric values for both utterances in 36 of 40 short-runway pairs and 39 of 40 flight-level hundreds pairs. Canary and Whisper both checked the clean and radio versions. Differences in surrounding words accounted for most of the rejected pairs in those groups. The next OCI batch contains 640 fictional utterances with shorter contexts around those numeric forms. Screening still requires the exact numeric value and full surrounding transcript after normalization.
+
 ### Earlier research status
 
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
