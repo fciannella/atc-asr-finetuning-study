@@ -41,6 +41,8 @@ A matched numeric-field continuation used OCI-generated runway and flight-level 
 
 A four-view replay found correct numeric values for both utterances in 36 of 40 short-runway pairs and 39 of 40 flight-level hundreds pairs. Canary and Whisper both checked the clean and radio versions. Differences in surrounding words accounted for most of the rejected pairs in those groups. The next OCI batch contains 640 fictional utterances with shorter contexts around those numeric forms. Screening still requires the exact numeric value and full surrounding transcript after normalization.
 
+The focused OCI batch sealed 165 of 320 pairs, or 330 distinct utterances, at a 51.56% admission rate. The same two forms in the initial batch had a 15.00% admission rate. With 4% of draws assigned to the matched radio stream, the continuation used 321 of the 330 new utterances over 581 draws. It made 157 reviewed development errors, versus 158 for the original-radio control and 156 for the incumbent. All three had the same measured numeric field errors. The locked benchmark stayed closed. A matched follow-up compares the same two radio sources at 12% of draws, with approved Gold held at 80%.
+
 ### Earlier research status
 
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
