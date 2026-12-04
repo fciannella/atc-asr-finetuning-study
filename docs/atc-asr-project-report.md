@@ -12,7 +12,7 @@ The winning recipe combined overlap-filtered public ATC and simulator speech, a 
 
 ## Current status
 
-### Training restricted to the approved data scope · December 3, 2026
+### Training restricted to the approved data scope · December 3–4, 2026
 
 The best verified result in this branch is **15.3202% WER** on the frozen 75.76-minute ATCO2 core, against **15.0170% for RASR Parakeet v1**. That is **2,122 versus 2,080 errors** across 1,269 clips and 13,851 reference words. Beating RASR requires eliminating 43 more errors. The strongest tested RASR result uses native beam 16. Both results use the same normalized references. The core has 528 clips previously used to select the historical Silver parent. The other 741 clips have no recording match in the audited manifests. The proposed extension remains separate.
 
@@ -52,6 +52,14 @@ The acoustic audit found a qualifying internal pause in 259 of 639 Gold clips. D
 The 75 Gold clips shorter than two seconds made 104 errors on 386 words. On transcript lengths represented in both duration groups, the under-two-second clips scored 23.55% WER and the two-to-three-second clips scored 13.42% after weighting to the same reference length distribution. Only 18 of the incumbent's 5,924 synthetic training waveforms were shorter than two seconds. OCI rendered and verified all 160 fictional runway, heading, squawk and phonetic identifier utterances for a short-clip pilot. Of those, 130 utterances and 59 complete pairs met the duration criterion before transcription screening. The screen requires both members of a pair to be under two seconds and pass blind transcript checks on clean and radio audio.
 
 Blind screening retained 27 complete short pairs, totaling 54 utterances and 108 verified clean and radio waveforms. The matched continuation replaces 54 original radio slots with the new radio versions. The original-radio control supplies the same initialization, Gold and background synthetic waveform sets, 80/16/4 draw weights and 1,000-update endpoint. The absolute duration difference between replacements and their original slots averaged 1.33 seconds. This pilot changes both duration and phrase content. The locked benchmark requires an independently verified improvement over 156 reviewed-development errors.
+
+The short-fragment continuation completed 1,000 updates on eight GPUs. It drew 53 of the 54 new clips a total of 98 times across 16,000 examples. The challenger made 157 reviewed-development errors, compared with 158 for the original-radio control and 156 for the incumbent. The challenger and incumbent each made nine errors on the nine clips under two seconds. The matched control made ten. The benchmark stayed closed for this checkpoint.
+
+A blind incumbent diagnostic tested matched clean and radio versions of all 130 synthetic clips below two seconds. On the 54 sealed radio clips, the top beam made 2 errors on 188 words and the fixed Gold trigram reranker made 12. Every one of the 260 decoded waveform views had a reference-correct option in its beam. In the approved short Gold cohort, 72 of 104 errors fell outside the predefined numeric, phonetic, name, command and acknowledgment vocabularies. A waveform timing rule that proposed single insertions or deletions improved the pooled Gold count from 848 to 845. Its independent reviewed-development count tied the incumbent at 156.
+
+Disabling the trigram weight on clips under two seconds reduced the short Gold error count from 104 to 92. The same policy added five errors on the nine qualifying reviewed-development clips, where the full count rose to 161 from 156. The benchmark stayed closed for this decoder change.
+
+The team traced a Gold transcript issue to the ELDA source XML. The normalizer retained words from 23 hyphenated French and German language annotations across 22 of 639 approved training crops. The source acceptance flags accepted all 22 clips. OCI started launching a matched follow-up with 617 Gold training crops, excluding the affected 75.274 seconds. It preserves the original-radio synthetic manifests, the training recipe and the frozen evaluation references.
 
 ### Earlier research status
 
