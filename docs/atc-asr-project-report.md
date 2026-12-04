@@ -71,7 +71,11 @@ The next radio diagnostic compares 48 synthetic foreground clips across the orig
 
 At 3 dB, the paired original, matched noise and competing speech conditions scored 2, 4 and 12 errors on 331 words. The paired interval for competing speech minus matched noise spans +0.32 to +4.72 WER points. Four errors in the competing-speech condition were unrecoverable from any saved beam hypothesis. At 9 dB, competing speech made six errors versus four for noise on 347 words.
 
-Canary and Whisper both preserved the foreground transcript on four of 24 competing-speech clips at 3 dB. The incumbent recognized all four correctly. At 9 dB, nine of 24 competing-speech clips passed both checks, and the incumbent made one error across those nine. A 6 dB trial is running on OCI using the same 24 clips from the 3 dB condition and attenuating the identical interference bursts. The midpoint comparison checks whether the foreground remains verifiable while exposing errors that the incumbent still makes.
+Canary and Whisper both preserved the foreground transcript on four of 24 competing-speech clips at 3 dB. The incumbent recognized all four correctly. At 9 dB, nine of 24 competing-speech clips passed both checks, and the incumbent made one error across those nine. The 6 dB trial used the same 24 clips from the 3 dB condition and attenuated the identical interference bursts.
+
+The 6 dB trial finished with eight errors for competing speech and four for matched noise on the same 331 words. Under the established admission policy, the archived Canary score checks the clean original and a fresh Whisper decode checks each radio condition. This verified both views of 20 clips. On those clips the incumbent made six errors with competing speech and two with matched noise. One competing-speech error was absent from all saved hypotheses.
+
+OCI rendered 576 radio views from 288 fresh foreground clips covering six phrase families. Foreground and interference came from different stock voices. The render excluded all source utterances used in the earlier probes. Screening retained 257 complete speech/noise pairs. Both matched 1,000-update continuations are submitted. They use the same initial checkpoint, Gold and background synthetic datasets, and 80/16/4 draw proportions. Each continuation fills its 4% target stream with its version of the same 257 foreground clips. The development gate compares the competing-speech checkpoint with the matched-noise checkpoint and the 156-error incumbent before opening the locked benchmark.
 
 ### Earlier research status
 
