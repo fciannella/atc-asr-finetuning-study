@@ -63,7 +63,15 @@ The team traced a Gold transcript issue to the ELDA source XML. The normalizer r
 
 An independent decoder comparison removed the 22 affected crops from its trigram corpus. Recording-disjoint Gold scoring improved from 761 to 759 errors on the 617 unaffected clips. The frozen comparison made 158 reviewed-development errors versus 156 for the incumbent. The training follow-up retains the existing decoder. Its first preparation stopped on a file-path mismatch between the login host and the GPU container. The retry verified file identity and checksums, prepared the same manifests, and passed an eight-GPU resume smoke test.
 
+The annotation-filtered continuation finished 1,000 updates and scored 158 errors on the 100 reviewed-development clips. Its matched original-radio control also scored 158. The incumbent scored 156. The new checkpoint changed 15 transcripts relative to the matched control and traded seven errors removed for seven added. The development gate kept the locked benchmark closed for the annotation-filtered checkpoint.
+
 Strong initial speech-band energy occurred in 59 of 411 Gold clips at least three seconds long and in 79 of 767 screened synthetic radio clips in the same duration range. The incumbent missed the first word of 18 strongly active Gold starts and 53 of 352 quieter starts. OCI decoded 72 matched synthetic radio pairs with a median prefix trim of 45 ms. The original and trimmed waveforms each produced eight errors on 1,020 words and zero first-word errors. The result keeps this augmentation outside the matched training comparison.
+
+The next radio diagnostic compares 48 synthetic foreground clips across the original transmission, competing synthetic speech, and spectrum- and level-matched noise. OCI rendered and verified all 144 waveform views. Each interference burst runs for 650 ms, with 24 foreground clips at each of 9 dB and 3 dB signal-to-interference ratio. The blinded comparison measures whether the competing speech changes word error rate or which hypotheses survive in the beam.
+
+At 3 dB, the paired original, matched noise and competing speech conditions scored 2, 4 and 12 errors on 331 words. The paired interval for competing speech minus matched noise spans +0.32 to +4.72 WER points. Four errors in the competing-speech condition were unrecoverable from any saved beam hypothesis. At 9 dB, competing speech made six errors versus four for noise on 347 words.
+
+Canary and Whisper both preserved the foreground transcript on four of 24 competing-speech clips at 3 dB. The incumbent recognized all four correctly. At 9 dB, nine of 24 competing-speech clips passed both checks, and the incumbent made one error across those nine. A 6 dB trial is running on OCI using the same 24 clips from the 3 dB condition and attenuating the identical interference bursts. The midpoint comparison checks whether the foreground remains verifiable while exposing errors that the incumbent still makes.
 
 ### Earlier research status
 
