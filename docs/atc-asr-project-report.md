@@ -59,7 +59,11 @@ A blind incumbent diagnostic tested matched clean and radio versions of all 130 
 
 Disabling the trigram weight on clips under two seconds reduced the short Gold error count from 104 to 92. The same policy added five errors on the nine qualifying reviewed-development clips, where the full count rose to 161 from 156. The benchmark stayed closed for this decoder change.
 
-The team traced a Gold transcript issue to the ELDA source XML. The normalizer retained words from 23 hyphenated French and German language annotations across 22 of 639 approved training crops. The source acceptance flags accepted all 22 clips. OCI started launching a matched follow-up with 617 Gold training crops, excluding the affected 75.274 seconds. It preserves the original-radio synthetic manifests, the training recipe and the frozen evaluation references.
+The team traced a Gold transcript issue to the ELDA source XML. The normalizer retained words from 23 hyphenated French and German language annotations across 22 of 639 approved training crops. The source acceptance flags accepted all 22 clips. The incumbent's Gold diagnostic scored all 46 annotation words as errors, accounting for 46 of 87 errors on those clips. OCI started a matched follow-up with 617 Gold training crops, excluding the affected 75.274 seconds. It preserves the original-radio synthetic manifests, the training recipe and the frozen evaluation references.
+
+An independent decoder comparison removed the 22 affected crops from its trigram corpus. Recording-disjoint Gold scoring improved from 761 to 759 errors on the 617 unaffected clips. The frozen comparison made 158 reviewed-development errors versus 156 for the incumbent. The training follow-up retains the existing decoder. Its first preparation stopped on a file-path mismatch between the login host and the GPU container. The retry verified file identity and checksums, prepared the same manifests, and passed an eight-GPU resume smoke test.
+
+Strong initial speech-band energy occurred in 59 of 411 Gold clips at least three seconds long and in 79 of 767 screened synthetic radio clips in the same duration range. The incumbent missed the first word of 18 strongly active Gold starts and 53 of 352 quieter starts. OCI decoded 72 matched synthetic radio pairs with a median prefix trim of 45 ms. The original and trimmed waveforms each produced eight errors on 1,020 words and zero first-word errors. The result keeps this augmentation outside the matched training comparison.
 
 ### Earlier research status
 
