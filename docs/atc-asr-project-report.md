@@ -45,7 +45,7 @@ The focused OCI batch sealed 165 of 320 pairs, or 330 distinct utterances, at a 
 
 A parameter merge subtracted the shared original-radio control from each of the 4% name and numeric treatments and added half of each resulting change to the incumbent. The merge kept the incumbent's tokenizer and running statistics. It made 162 reviewed development errors versus 156 for the incumbent, adding five substitutions and one insertion. The locked benchmark stayed closed.
 
-A separate hypothesis-selection experiment qualified 768 screened synthetic radio utterances across six phrase families. These utterances are disjoint from the incumbent's training intake by parent ID, audio hash and exact text. The ranking fit uses synthetic references and calibrates on approved Gold recording folds before any reviewed development scoring. This experiment follows the 12% exposure comparison if first place is still open.
+A separate hypothesis-selection experiment qualified 768 screened synthetic radio utterances across six phrase families. These utterances are disjoint from the incumbent's training intake by parent ID, audio hash and exact text. The ranking fit uses synthetic references and calibrates on approved Gold recording folds before any reviewed development scoring. The fit improved Gold calibration from 848 to 842 errors and tied the incumbent at 156 on reviewed development. Balancing the synthetic examples with correct and incorrect incumbent hypotheses made 159 development errors. Both benchmark gates stayed closed. A separate 96-clip pilot measured 1.44% WER on original synthetic radio and 2.01% under the stronger added-noise condition. The Gold calibration anchor scored 10.50%.
 
 ### Earlier research status
 
