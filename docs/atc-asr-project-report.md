@@ -105,6 +105,8 @@ A separate native phrasing pilot reuses the 31 original readings that passed bot
 
 The follow-up interference replay evaluated 48 synthetic foregrounds using archived original-radio, competing-speech and matched-noise outputs at 3, 6 and 9 dB. It reproduced the original whole-transcript results. Canary and Whisper agreed with the foreground reference at 677 word positions and their neighbors across all three views. The archived decoder produced no competing-speech-only substitution or deletion at those positions. A center-word-only check identified one 3 dB miss in a clip that failed full-transcript screening. The miss did not recur across phrases or voices. The replay generated no audio or training data and left the locked benchmark closed.
 
+The morning brief reports the current benchmark by historical P4 selection exposure and the recommended next experiment. [December 8 morning brief](atc-morning-brief-2026-12-08.md)
+
 ### Earlier research status
 
 **December 1, 2026 · 07:58 Pacific.** The verified 75.76-minute benchmark result is **13.87% WER for our checkpoint and 15.17% for RASR Parakeet v1**, a reduction of **1.30 percentage points and 180 word errors**. On the separate 100-clip development set, RASR v1 scored 9.96% versus our 12.77%.
