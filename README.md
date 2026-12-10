@@ -4,6 +4,8 @@ Public documentation repository for the ATCO2 and Jacktol ASR adaptation study. 
 
 ## Start here
 
+- [December 10 briefing on Parakeet versus RASR and Nemotron Transcribe](docs/atc-rasr-transcribe-briefing-2026-12-10.md) covers the matched benchmark, controlled data experiments and current checkpoints.
+
 - [Project presentation report](docs/atc-asr-project-report.md) explains the RASR result, training datasets and licenses, current experiments, and the path to a model release.
 
 - [Verified 75-minute ATC comparison — November 30, 2026](docs/atc-final-confirmation-2026-11-30.md): selected checkpoint 13.87% WER versus best tested RASR 15.17%; matched inference, synthetic ablations and benchmark limitations.
