@@ -85,6 +85,13 @@ An offline, pinned Qwen3-TTS model rendered the scenes with six fictional VoiceD
 
 Whisper and Canary independently transcribed both the clean and final audio. Admission required exact agreement with the authored label in all four views after normalization. Scripts and hashes bound each waveform to its intended text and channel parameters. Production admitted 7,145 clips. Earlier duration matching within voice and speaker role kept 6,189 for the winning run and left 956 screened examples available for expansion.
 
+## Why we think the synthetic data helped
+
+- **Targeted practice on known errors.** Contrast pairs give the model examples where a small change in the audio changes the correct callsign, number, or word. Reusing the voice and surrounding phrase helps isolate that distinction. In a matched comparison, replacing 48 complete phonetic pairs (96 utterances) within the existing pool reduced reviewed development errors from 162 to 157. The earlier 80% Gold / 20% synthetic continuation made 184 development errors, compared with 186 for Gold-only. [Matched Gold and synthetic experiments](atc-rasr-transcribe-briefing-2026-12-10.md#what-transferred-to-the-gold-and-synthetic-branch).
+- **More coverage of ATC speech and radio conditions.** The clean and radio renditions expose the model to the same words under different acoustic conditions. The fictional simulator and radio scenes add voices and controller–pilot exchanges across more operational contexts. Keeping Gold in the blend throughout training may help the model carry that practice over to real speech. With the updated pools and a frozen decoder, the flat blend reached 151 development errors versus 160 for the synthetic-first schedule, despite equal expected source draws over the full schedule. It then reduced locked Gold errors from 2,120 to 2,087 (15.31% to 15.07% WER).
+
+The pair-replacement experiment supports targeting known error patterns. The larger run supports the flat training recipe as a whole. The individual contributions of radio noise, voice variety, and added scene types have yet to be measured separately.
+
 ## Follow-ups and current status
 
 Follow-up experiments required an improvement on the 151-error reviewed development score before another locked evaluation.
