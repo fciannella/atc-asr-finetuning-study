@@ -36,6 +36,22 @@ The winning flat mix used the same sampler weights in both phases. The percentag
 | Qwen radio-style synthetic | 431 | 0.67 | 3.5% |
 | **Total** | **12,752** | **17.25** | **100.0%** |
 
+## Fine-tuning hours and composition versus RASR v1
+
+The closest comparison is our **15.07%** checkpoint under the current adaptation scope and **RASR Parakeet v1 at 15.02%** on the same locked Gold core. The table compares their documented fine-tuning pools. Our hours cover the flat phase A and phase B source manifests counted once. The checkpoint also inherits earlier P4 training. RASR hours are reconstructed from the published sources and recipe.
+
+| Data component | Our 15.07% Parakeet | RASR Parakeet v1 |
+| --- | --- | --- |
+| Human-accepted Gold | **0.74 h**, 639 clips, sampled at **45%** | No equivalent separate Gold pool reported |
+| Public ATCO2 and ATCOSIM | Outside the current flat continuation | **About 10.09 h** across the two published train splits before recipe filtering. The recipe repeats each source **10×** |
+| Synthetic speech | **16.51 h**, 12,113 waveform rows. **7.13 h** established clean/radio, **8.70 h** Qwen simulator-style, and **0.67 h** Qwen radio-style. Together they account for **55%** of draws | **About 388 h** of noisy Tada-synthesized RadioTalk after the recipe’s 18-second filter, reconstructed from a **200,000-row** cap. RadioTalk has a **1×** multiplier |
+| Explicit English replay | None in the flat continuation | None reported in the v1 recipe |
+| Documented continuation scope | **17.25 h** of waveform rows across all four sources | About 388 h of synthetic waveform audio plus the public ATC and simulator anchor |
+
+The RadioTalk reconstruction measures **396.77 h before duration filtering** across the first 200,000 rows of the pinned public snapshot. The **about 388 h** estimate applies the published duration rule using a sample of WAV headers. RASR’s exact consumed-example manifest and optimizer draws are unavailable. Both synthetic hour figures count channel renditions, so RASR’s reconstructed synthetic pool is **about 24×** ours on a waveform-duration basis. The sampler percentages above describe our training draws, while RASR’s multipliers repeat manifest rows. [RASR v1 model card](https://huggingface.co/twangodev/rasr-parakeet-v1/blob/1faf953af2f07946566ff426e4609d0325f61b33/README.md) · [Pinned RASR recipe](https://github.com/twangodev/rasr/blob/ddff2ba501ab78f2820d159325ca3ff26699a94e/configs/train/rtx6kpro/v1-mixed.yaml) · [Duration reconstruction](atc-asr-project-report.md#fine-tuning-audio-hours)
+
+Our historical **13.87%** specialist had a different final mix. It sampled **63%** filtered real/simulator ATC (**9.76 h**), **27%** Gold TRAIN (**0.91 h**), and **10%** project synthetic (**3.54 h** of original utterances or **7.08 h** with clean/radio renditions). That is **17.75 h** of final-stage waveform rows. Its earlier synthetic pilot brought the synthetic lineage total to **3.94 h** of source utterances or **7.88 h** with both renditions. Earlier stages also had English replay available. The historical score came from a different data scope and was compared with RASR at matched beam 4. [Historical training inventory](atc-final-confirmation-2026-11-30.md#training-datasets-rasr-v1-versus-our-winning-checkpoint)
+
 ## Why the flat blend advanced
 
 Both curricula started from the 15.33% phonetic weights. Each ran two 2,000-update phases on eight A100s with a global batch of 16. Peak learning rates were 3 × 10⁻⁶ in phase A and 1.25 × 10⁻⁶ in phase B. The flat arm kept the blend above. The synthetic-first arm used 10% Gold, 20% established synthetic, 63% simulator-style, and 7% radio-style in phase A, then 80% Gold and 20% established synthetic in phase B. The two curricula had equal expected source draws after all 4,000 updates.
