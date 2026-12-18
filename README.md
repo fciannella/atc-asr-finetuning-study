@@ -4,6 +4,8 @@ Public documentation repository for the ATCO2 and Jacktol ASR adaptation study. 
 
 ## Start here
 
+- [How Parakeet broke the 15% WER wall](docs/parakeet-below-15-wer.md) explains how offline readbacks reduced errors from 2,084 to 2,000 on the 75-minute Gold benchmark.
+
 - [Parakeet training and evaluation geography](docs/parakeet-atc-geography-2026-12-18.md) compares Silver hours, the 502-clip annotation batch, Gold evaluation coverage and regional word error rates.
 
 - [December 10 briefing on Parakeet versus RASR and Nemotron Transcribe](docs/atc-rasr-transcribe-briefing-2026-12-10.md) covers the matched benchmark, controlled data experiments and current checkpoints.
