@@ -4,6 +4,8 @@ Public documentation repository for the ATCO2 and Jacktol ASR adaptation study. 
 
 ## Start here
 
+- [Parakeet training and evaluation geography](docs/parakeet-atc-geography-2026-12-18.md) compares Silver hours, the 502-clip annotation batch, Gold evaluation coverage and regional word error rates.
+
 - [December 10 briefing on Parakeet versus RASR and Nemotron Transcribe](docs/atc-rasr-transcribe-briefing-2026-12-10.md) covers the matched benchmark, controlled data experiments and current checkpoints.
 
 - [Project presentation report](docs/atc-asr-project-report.md) explains the RASR result, training datasets and licenses, current experiments, and the path to a model release.
